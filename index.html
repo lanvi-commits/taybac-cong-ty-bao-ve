@@ -2772,6 +2772,13 @@ main .sec-head, main .compact .sec-head { margin-bottom:18px; } main #bang-gia .
 #danh-ba table.db-anim tbody tr { opacity:0; transform:translateY(14px); }
 #danh-ba table.db-anim.db-in tbody tr { opacity:1; transform:none; transition:opacity .45s ease, transform .45s ease, background-color .2s ease, box-shadow .2s ease; transition-delay:calc(var(--i, 0) * 60ms), calc(var(--i, 0) * 60ms), 0s, 0s; }
 @media (prefers-reduced-motion: reduce) { #danh-ba table.db-anim tbody tr { opacity:1; transform:none; transition:none; } }
+/* user 18/12: mobile — bảng kéo ngang được nên nới cột cho ít xuống dòng (cũ: tên/địa chỉ 6–8 dòng/ô) */
+@media (max-width:767px) {
+  #danh-ba table { min-width:820px; }
+  #danh-ba thead th:nth-child(1) { width:230px; }
+  #danh-ba thead th:nth-child(2) { width:300px; }
+  #danh-ba tbody td:nth-child(3), #danh-ba tbody td:nth-child(4) { white-space:nowrap; }
+}
 
 /* 6 dịch vụ: cặp ảnh đổi theo mục đang mở (user 18/12) */
 .mt-media .mt-pair { position:absolute; inset:0; animation:vsHien 260ms var(--brand-ease); }
@@ -2780,6 +2787,37 @@ main .sec-head, main .compact .sec-head { margin-bottom:18px; } main #bang-gia .
 .mt-media .mt-fr img { transition:transform .4s ease; }
 .mt-media .mt-fr:hover img { transform:scale(1.06); }
 @media (prefers-reduced-motion: reduce) { .mt-media .mt-pair { animation:none; } .mt-media .mt-fr img { transition:none; } .mt-media .mt-fr:hover img { transform:none; } }
+
+/* Hero mobile: ảnh lên trên trust badge (user 18/12) */
+@media (max-width:900px) {
+  .hm-hero { display:flex; flex-direction:column; background:var(--brand-hm-hero-light); }
+  .hm-hero-main, .hm-hero-main .hm-hero-body { display:contents; }
+  .hm-hero .hm-hero-body > * { margin-inline:var(--brand-pad-x); }
+  .hm-hero .hm-hero-body > :first-child { margin-top:18px; }   /* = padding-block cũ của .hm-hero-main */
+  .hm-hero .hm-more { align-self:flex-start; }
+  .hm-hero-side { order:1; margin-top:14px; }
+  .hm-hero .hm-badges, .hm-hero .hero-cta { order:2; }
+  .hm-hero .hero-cta { margin-bottom:32px; }                   /* 14px cũ + 18px padding cũ */
+}
+
+/* Quy trình mobile: slide ngang + nút ‹ › + thanh tiến độ (user 18/12) */
+.qt-nav { display:none; }
+@media (max-width:767px) {
+  #quy-trinh .qt-7 { flex-wrap:nowrap; justify-content:flex-start; gap:12px; overflow-x:auto;
+    scroll-snap-type:x mandatory; overscroll-behavior-x:contain; scrollbar-width:none; }
+  #quy-trinh .qt-7::-webkit-scrollbar { display:none; }
+  #quy-trinh .qt-7 > li { flex:0 0 88%; scroll-snap-align:start; }
+  #quy-trinh .qt-7 > li:hover { transform:none; }   /* khung cuộn cắt mất phần nhấc lên */
+  .qt-nav:not([hidden]) { display:flex; align-items:center; gap:12px; margin-top:16px; }
+  .qt-btn { flex:0 0 auto; display:flex; align-items:center; justify-content:center; width:44px; height:44px;
+    padding:0; border-radius:50%; border:1.5px solid var(--brand-accent-line); background:var(--brand-bg);
+    color:var(--brand-accent); cursor:pointer; transition:background-color .2s ease, opacity .2s ease; }
+  .qt-btn:hover:not(:disabled) { background:var(--brand-accent-soft); }
+  .qt-btn:disabled { opacity:.35; cursor:default; }
+  .qt-bar { flex:1; height:4px; margin-left:6px; border-radius:2px; background:var(--brand-border); overflow:hidden; }
+  .qt-fill { display:block; height:100%; width:0; border-radius:inherit; background:var(--brand-accent); transition:width .25s ease; }
+}
+@media (prefers-reduced-motion: reduce) { .qt-fill, .qt-btn { transition:none; } }
 
 /* CTA dạng <button onclick> (user 18/12): xoá kiểu mặc định của trình duyệt.
    :where() = độ ưu tiên 0, nên mọi rule theo class của từng nút vẫn thắng. */
@@ -3173,7 +3211,7 @@ main .sec-head, main .compact .sec-head { margin-bottom:18px; } main #bang-gia .
         <div class="accent-line" aria-hidden="true"></div>
         <p>Quy trình triển khai bảo vệ tại Hóc Môn bắt đầu bằng buổi khảo sát trực tiếp tại cơ sở, do nhân sự từ trụ sở Xuân Thới Sơn thực hiện.</p>
       </div>
-      <ol class="grid-step qt-7">
+      <ol class="grid-step qt-7" id="qt-track">
         <li><strong>Bước 1: Nhận yêu cầu về dịch vụ bảo vệ</strong> Chúng tôi tiếp nhận thông tin chi tiết từ khách hàng về nhu cầu thuê dịch vụ bảo vệ tại mục tiêu (nhà máy, tòa nhà, kho xưởng, sự kiện…).</li>
         <li><strong>Bước 2: Khảo sát mục tiêu</strong> Đội ngũ chuyên gia của chúng tôi sẽ trực tiếp đến khảo sát mục tiêu, đánh giá các yếu tố an ninh, rủi ro tiềm ẩn, từ đó để lên phương án thực thi công tác bảo vệ.</li>
         <li><strong>Bước 3: Xây dựng phương án bảo vệ và lập bảng báo giá</strong> Công ty sẽ dựa trên kết quả khảo sát, đề xuất phương án bảo vệ tối ưu (bố trí vị trí, số lượng nhân sự, yêu cầu nghiệp vụ) và gửi báo giá dịch vụ bảo vệ cụ thể, chi tiết.</li>
@@ -3182,6 +3220,7 @@ main .sec-head, main .compact .sec-head { margin-bottom:18px; } main #bang-gia .
         <li><strong>Bước 6: Triển khai hợp đồng bảo vệ</strong> Công ty bắt đầu thực hiện dịch vụ bảo vệ tại mục tiêu theo đúng phương án và các cam kết trong hợp đồng.</li>
         <li><strong>Bước 7: Giám sát &amp; cam kết chất lượng</strong> Ngày và Đêm Tây Bắc Sài Gòn thường xuyên kiểm tra, đánh giá chất lượng dịch vụ và điều chỉnh kịp thời nếu cần, đảm bảo an ninh tuyệt đối cho khách hàng.</li>
       </ol>
+      <div class="qt-nav" role="group" aria-label="Chuyển bước quy trình" hidden><button class="qt-btn qt-prev" type="button" aria-label="Bước trước" aria-controls="qt-track"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button class="qt-btn qt-next" type="button" aria-label="Bước sau" aria-controls="qt-track"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><span class="qt-bar" aria-hidden="true"><span class="qt-fill"></span></span></div>
       <div class="sec-outro">
         <p>Nếu nhân viên chưa đáp ứng yêu cầu, Quý khách hàng được đổi người theo <a href="https://baovengayvademtaybacsg.com/chinh-sach-cam-ket-chat-luong-dich-vu/">chính sách cam kết chất lượng dịch vụ</a>.</p>
       </div>
@@ -4124,6 +4163,28 @@ main .sec-head, main .compact .sec-head { margin-bottom:18px; } main #bang-gia .
       }, 0);
     });
   });
+})();
+</script>
+<script>
+/* Quy trình mobile: nút ‹ › trượt 1 thẻ, thanh tiến độ theo vị trí cuộn */
+(function () {
+  var t = document.getElementById('qt-track'), nav = document.querySelector('.qt-nav');
+  if (!t || !nav) return;
+  nav.hidden = false;
+  var prev = nav.querySelector('.qt-prev'), next = nav.querySelector('.qt-next'), fill = nav.querySelector('.qt-fill');
+  var smooth = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  function step() { var li = t.children[0], g = parseFloat(getComputedStyle(t).columnGap) || 0; return li ? li.offsetWidth + g : t.clientWidth; }
+  function update() {
+    var max = t.scrollWidth - t.clientWidth;
+    fill.style.width = (max > 0 ? (t.scrollLeft + t.clientWidth) / t.scrollWidth * 100 : 100) + '%';
+    prev.disabled = t.scrollLeft <= 2; next.disabled = t.scrollLeft >= max - 2;
+  }
+  prev.addEventListener('click', function () { t.scrollBy({ left: -step(), behavior: smooth }); });
+  next.addEventListener('click', function () { t.scrollBy({ left: step(), behavior: smooth }); });
+  var raf = 0;
+  t.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; update(); }); }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
 })();
 </script>
 </body>
