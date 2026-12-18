@@ -2203,7 +2203,7 @@ p.prose { margin-top:18px; }
 }
 @media (prefers-reduced-motion: reduce) { .hm-more svg { transition:none; } }
 /* ---- HERO v3 (18/12): 2 khối, trái 2/3 chữ · phải 1/3 ảnh ---- */
-:root { --brand-hm-side-shade: linear-gradient(180deg, rgba(50,108,151,.62) 0%, rgba(50,108,151,.55) 55%, rgba(3,34,75,.72) 100%); }
+:root { --brand-hm-side-shade: none; }
 .hm-hero { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); padding:0 !important; }
 .hm-hero-main { display:flex; align-items:center; background:var(--brand-hm-hero-bg);
   padding-block:clamp(26px,3.2vw,46px); padding-right:clamp(24px,3vw,48px);
@@ -2211,8 +2211,7 @@ p.prose { margin-top:18px; }
   padding-left:max(var(--brand-pad-x), calc((100vw - var(--brand-maxw)) / 2 + var(--brand-pad-x))); }
 .hm-hero-main .hm-hero-body { padding-bottom:0; width:100%; max-width:780px; }
 .hm-hero-side { position:relative; overflow:hidden; background:var(--brand-navy); }
-.hm-side-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:72% 10%;
-  filter:grayscale(1) contrast(1.08) brightness(1.05); }  /* ảnh nền đơn sắc → cùng họ màu khối trái */
+.hm-side-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:72% 10%; }  /* user 18/12: ảnh màu tự nhiên, KHÔNG phủ/làm mờ */
 .hm-hero-side::after { content:""; position:absolute; inset:0; background:var(--brand-hm-side-shade); pointer-events:none; }
 .hm-hero-side .hm-hero-people { position:absolute; z-index:1; bottom:0; left:50%; transform:translateX(-50%);
   height:82%;  /* ảnh gốc 407px — giữ gần cỡ thật cho đỡ mờ */ width:auto; max-width:none; margin:0; }
@@ -2329,6 +2328,37 @@ p.prose { margin-top:18px; }
   .has-sub.is-open > .sub-toggle svg { transform:rotate(180deg) !important; }
 }
 @media (prefers-reduced-motion: reduce) { .sub-toggle svg { transition:none; } }
+
+/* =====================================================================
+   MỤC LỤC v2 (18/12) — bố cục theo mẫu user, màu theo tông hero #326C97.
+   ===================================================================== */
+:root {
+  --brand-hm-toc-bg: #E6EDF3;   /* tint 12% của --brand-hm-hero-bg trên trắng */
+  --brand-hm-toc-shadow: 0 2px 10px rgba(3,34,75,.10);
+}
+.toc { background:var(--brand-hm-toc-bg); border-bottom:1px solid var(--brand-border); }
+.toc-in { gap:12px; padding-block:10px; }
+.toc ol { gap:4px; align-items:center; }
+.toc li { max-width:none; }
+.toc a { display:inline-flex; flex-direction:column; align-items:center; line-height:1.2;
+  padding:12px 20px; border-radius:var(--brand-radius-pill); font-size:var(--brand-fs-sm); font-weight:500;
+  color:var(--brand-text); overflow:visible; text-overflow:clip;
+  transition:background-color .2s ease-out, color .2s ease-out, box-shadow .2s ease-out; }
+/* giữ sẵn bề rộng chữ đậm → đổi mục đang xem không làm dải xô lệch */
+.toc a::after { content:attr(data-label); font-weight:700; height:0; overflow:hidden; visibility:hidden; }
+.toc a:hover { color:var(--brand-hm-hero-bg); background:var(--brand-bg); }
+.toc a.is-active { color:var(--brand-hm-hero-bg); font-weight:700; background:var(--brand-bg);
+  box-shadow:var(--brand-hm-toc-shadow); }
+.toc-arrow { width:44px; height:44px; font-size:0; color:var(--brand-hm-hero-bg); background:var(--brand-bg);
+  border:1px solid var(--brand-border); box-shadow:var(--brand-hm-toc-shadow); }
+.toc-arrow:hover:not(:disabled) { color:var(--brand-bg); background:var(--brand-hm-hero-bg); border-color:var(--brand-hm-hero-bg); }
+.toc-arrow:disabled { opacity:.45; box-shadow:none; }
+@media (max-width:767px) {
+  .toc-in { gap:8px; padding-block:8px; }
+  .toc a { padding:10px 14px; font-size:var(--brand-fs-xs); }
+  .toc-arrow { width:40px; height:40px; }
+}
+@media (prefers-reduced-motion: reduce) { .toc a { transition:none; } }
 </style>
 </head>
 <body>
@@ -2463,24 +2493,24 @@ p.prose { margin-top:18px; }
   <!-- Dải 4 thẻ số liệu (trust strip) đã BỎ 18/12 theo yêu cầu user;
        thay bằng 4 trust badge trong hero. -->
 
+  <!-- MỤC LỤC (18/12, theo mẫu user gửi): thanh nền nhạt + mũi tên tròn trắng +
+       mục đang xem = pill trắng chữ đậm. Nhãn rút ngắn để không bị cắt "…". -->
   <nav class="toc" aria-label="Nội dung chính">
     <div class="wrap toc-in">
-      <button class="toc-arrow" type="button" data-dir="-1"
-              aria-label="Cuộn mục lục sang trái">‹</button>
+      <button class="toc-arrow" type="button" data-dir="-1" aria-label="Cuộn mục lục sang trái"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 6-6 6 6 6"/></svg></button>
       <ol>
-        <li><a href="#tru-so">Công ty bảo vệ đặt trụ sở tại Hóc Môn</a></li>
-        <li><a href="#dac-thu">Đặc thù an ninh tại Hóc Môn</a></li>
-        <li><a href="#dich-vu">Dịch vụ theo từng loại mục tiêu</a></li>
-        <li><a href="#khu-cong-nghiep">Bảo vệ khu công nghiệp ở Hóc Môn</a></li>
-        <li><a href="#bang-gia">Giá thuê dịch vụ bảo vệ</a></li>
-        <li><a href="#quy-trinh">Quy trình triển khai</a></li>
-        <li><a href="#khach-hang">Khách hàng tại Hóc Môn</a></li>
-        <li><a href="#tieu-chi">Tiêu chí chọn công ty bảo vệ uy tín</a></li>
-        <li><a href="#danh-ba">Danh bạ công ty bảo vệ</a></li>
-        <li><a href="#hoi-dap">Câu hỏi thường gặp</a></li>
+        <li><a href="#tru-so" data-label="Trụ sở Hóc Môn">Trụ sở Hóc Môn</a></li>
+        <li><a href="#dac-thu" data-label="Đặc thù an ninh">Đặc thù an ninh</a></li>
+        <li><a href="#dich-vu" data-label="Dịch vụ">Dịch vụ</a></li>
+        <li><a href="#khu-cong-nghiep" data-label="Bảo vệ KCN">Bảo vệ KCN</a></li>
+        <li><a href="#bang-gia" data-label="Bảng giá">Bảng giá</a></li>
+        <li><a href="#quy-trinh" data-label="Quy trình">Quy trình</a></li>
+        <li><a href="#khach-hang" data-label="Khách hàng">Khách hàng</a></li>
+        <li><a href="#tieu-chi" data-label="Tiêu chí chọn">Tiêu chí chọn</a></li>
+        <li><a href="#danh-ba" data-label="Danh bạ">Danh bạ</a></li>
+        <li><a href="#hoi-dap" data-label="Hỏi đáp">Hỏi đáp</a></li>
       </ol>
-      <button class="toc-arrow" type="button" data-dir="1"
-              aria-label="Cuộn mục lục sang phải">›</button>
+      <button class="toc-arrow" type="button" data-dir="1" aria-label="Cuộn mục lục sang phải"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button>
     </div>
   </nav>
 
