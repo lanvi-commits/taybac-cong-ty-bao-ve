@@ -2229,6 +2229,33 @@ p.prose { margin-top:18px; }
   .hm-hero-side { height:300px; }
   .hm-hero-side .hm-hero-people { height:94%; }
 }
+/* ---- HERO v4 (18/12): nền SÁNG theo mẫu user, đúng màu brand Ngày & Đêm ----
+   Gradient một tông #027BAF (trắng xanh → --brand-accent-pale), không thêm màu mới.
+   Đảo toàn bộ màu chữ trong hero sang tông tối. */
+:root { --brand-hm-hero-light: linear-gradient(120deg, #F2F8FB 0%, #E4F0F6 45%, #D1E7F1 100%); }
+.hm-hero { color:var(--brand-navy); }
+.hm-hero-main { background:var(--brand-hm-hero-light); }
+.hm-hero h1 { color:var(--brand-navy); }
+.hm-hero-text p { color:var(--brand-text); }
+.hm-hero-text strong { color:var(--brand-navy); }
+.gg-rating, .gg-line { color:var(--brand-navy); }
+.gg-line a { text-decoration-color:var(--brand-accent) !important; }
+.gg-vach { background:var(--brand-accent-line); }
+.hm-more { color:var(--brand-accent-hover); }
+.hm-badges li { color:var(--brand-navy); }
+.hb-ico { background:var(--brand-accent); color:var(--brand-on-accent); }
+.hm-badges .tip-btn { color:var(--brand-muted); border-color:var(--brand-accent-line); }
+.hm-badges .tip-btn:hover, .hm-badges .tip-btn:focus-visible { color:var(--brand-accent); border-color:var(--brand-accent); }
+.hm-hero .btn-line.btn-zalo { background:var(--brand-accent); color:var(--brand-on-accent); border-color:var(--brand-accent); }
+.hm-hero .btn-line.btn-zalo:hover { background:var(--brand-accent-hover); border-color:var(--brand-accent-hover); }
+.hm-hero .cf { background:var(--brand-cta-soft); color:var(--brand-cta-active); }
+/* Khối đánh giá gọn lại (user 18/12: "hơi to, nhất là chữ G") */
+.gg-rating { gap:10px; margin-bottom:8px; }
+.gg-logo svg { width:26px; height:26px; }
+.gg-label, .gg-line { font-size:14px; }
+.gg-vach { height:32px; margin-inline:4px; }
+.gg-stars { font-size:18px; letter-spacing:2px; }
+@media (max-width:479px) { .gg-rating { gap:8px; } .gg-logo svg { width:22px; height:22px; } .gg-label, .gg-line { font-size:13px; } .gg-label { max-width:none; white-space:nowrap; } .gg-vach { margin-inline:2px; } .gg-stars { font-size:16px; } }
 
 /* =====================================================================
    MENU 3 CẤP (18/12/2026) — khớp menu live. Desktop: hover / focus-within
@@ -2333,7 +2360,7 @@ p.prose { margin-top:18px; }
    MỤC LỤC v2 (18/12) — bố cục theo mẫu user, màu theo tông hero #326C97.
    ===================================================================== */
 :root {
-  --brand-hm-toc-bg: #E6EDF3;   /* tint 12% của --brand-hm-hero-bg trên trắng */
+  --brand-hm-toc-bg: #E4F0F6;   /* tint #027BAF (cùng tông nền hero sáng) — bỏ #326C97 vì không phải màu brand */
   --brand-hm-toc-shadow: 0 2px 10px rgba(3,34,75,.10);
 }
 .toc { background:var(--brand-hm-toc-bg); border-bottom:1px solid var(--brand-border); }
@@ -2346,12 +2373,12 @@ p.prose { margin-top:18px; }
   transition:background-color .2s ease-out, color .2s ease-out, box-shadow .2s ease-out; }
 /* giữ sẵn bề rộng chữ đậm → đổi mục đang xem không làm dải xô lệch */
 .toc a::after { content:attr(data-label); font-weight:700; height:0; overflow:hidden; visibility:hidden; }
-.toc a:hover { color:var(--brand-hm-hero-bg); background:var(--brand-bg); }
-.toc a.is-active { color:var(--brand-hm-hero-bg); font-weight:700; background:var(--brand-bg);
+.toc a:hover { color:var(--brand-accent-hover); background:var(--brand-bg); }
+.toc a.is-active { color:var(--brand-accent-hover); font-weight:700; background:var(--brand-bg);
   box-shadow:var(--brand-hm-toc-shadow); }
-.toc-arrow { width:44px; height:44px; font-size:0; color:var(--brand-hm-hero-bg); background:var(--brand-bg);
+.toc-arrow { width:44px; height:44px; font-size:0; color:var(--brand-accent-hover); background:var(--brand-bg);
   border:1px solid var(--brand-border); box-shadow:var(--brand-hm-toc-shadow); }
-.toc-arrow:hover:not(:disabled) { color:var(--brand-bg); background:var(--brand-hm-hero-bg); border-color:var(--brand-hm-hero-bg); }
+.toc-arrow:hover:not(:disabled) { color:var(--brand-bg); background:var(--brand-accent-hover); border-color:var(--brand-accent-hover); }
 .toc-arrow:disabled { opacity:.45; box-shadow:none; }
 @media (max-width:767px) {
   .toc-in { gap:8px; padding-block:8px; }
