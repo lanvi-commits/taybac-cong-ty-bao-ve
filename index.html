@@ -2610,7 +2610,13 @@ html { scroll-padding-top: 80px; }
 /* Bảng giá dạng ảnh (user 18/12) */
 .gia-intro { max-width:860px; margin:0 auto; }
 .gia-intro > p { margin:0 0 10px; }
-.gia-intro .check-list { margin:0 0 10px; }
+.gia-2loai { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:4px 0 12px; }
+@media (max-width:560px) { .gia-2loai { grid-template-columns:1fr; } }
+.g2-card { display:flex; flex-direction:column; gap:2px; padding:14px 18px; background:var(--brand-bg); border:1px solid var(--brand-border); border-left:4px solid var(--brand-cta-hover); border-radius:14px; }
+.g2-lab { font-size:14px; font-weight:700; letter-spacing:.02em; color:var(--brand-accent-hover); }
+.g2-num { font-family:var(--brand-heading); font-size:clamp(22px,2.4vw,28px); font-weight:800; line-height:1.2; color:var(--brand-cta-hover); }
+.g2-unit { font-size:14px; color:var(--brand-muted); }
+.gia-intro .g2-note { margin:0; font-size:15px; color:var(--brand-muted); }
 .gia-imgs { max-width:720px; margin:18px auto 0; }
 .gia-2col { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:24px; align-items:start; margin-top:18px; }
 @media (max-width:900px) { .gia-2col { grid-template-columns:1fr; } }
@@ -2918,13 +2924,14 @@ html { scroll-padding-top: 80px; }
         <h2 id="h2-bang-gia">Bảng giá dịch vụ bảo vệ tại Hóc Môn</h2>
         <div class="accent-line" aria-hidden="true"></div>
       </div>
+      <!-- User 18/12: format lại đoạn "giá chia 2 loại" thành 2 thẻ giá (user cho phép đổi nội dung) -->
       <div class="gia-intro">
-        <p>Thông thường, giá thuê dịch vụ bảo vệ tại Hóc Môn của Bảo vệ Ngày &amp; Đêm – CN Tây Bắc Sài Gòn được chia thành 2 loại:</p>
-        <ul class="check-list check-list--1">
-          <li><strong>Ca 24/24:</strong> từ <strong>21.000.000 – 23.000.000 đồng</strong>/1 vị trí/tháng (giá mục tiêu 24/7: <strong>22.000.000 đồng/tháng</strong>).</li>
-          <li><strong>Theo giờ:</strong> ca 8 – 16 giờ/ngày từ <strong>8.000.000 – 17.000.000 đồng</strong>/1 vị trí/tháng.</li>
-        </ul>
-        <p>Mức giá trên là giá trọn gói, không phát sinh và có thể thay đổi theo số lượng nhân viên bảo vệ, yêu cầu và tính chất công việc tại mục tiêu sau khi công ty khảo sát thực tế.</p>
+        <p>Giá thuê dịch vụ bảo vệ tại Hóc Môn của Bảo vệ Ngày &amp; Đêm – CN Tây Bắc Sài Gòn (gói Standard) được chia thành 2 loại:</p>
+        <div class="gia-2loai">
+          <div class="g2-card"><span class="g2-lab">Trực 24/24</span><strong class="g2-num">21 – 23 triệu</strong><span class="g2-unit">/vị trí/tháng · mục tiêu 24/7: 22 triệu</span></div>
+          <div class="g2-card"><span class="g2-lab">Trực theo ca 8 – 16 giờ/ngày</span><strong class="g2-num">8 – 17 triệu</strong><span class="g2-unit">/vị trí/tháng, tùy số giờ trực</span></div>
+        </div>
+        <p class="g2-note">Giá trọn gói, không phát sinh. Mức chính xác phụ thuộc số lượng nhân viên bảo vệ, yêu cầu và tính chất công việc tại mục tiêu, được chốt sau khi công ty khảo sát thực tế.</p>
       </div>
       <!-- User 18/12: chia 2 cột — trái bảng giá Standard, phải tool tính giá (số liệu = bảng giá user gửi) -->
       <div class="gia-2col">
