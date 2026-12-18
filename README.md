@@ -7,3 +7,9 @@ Bản mockup Page `/cong-ty-bao-ve/hoc-mon/` để review.
 - Khung giao diện dựng lại từ mockup KCN 18/09 (bản đó vẫn ở commit f8256b5)
 - Số chưa chốt hiển thị `[confirm]`; danh sách pending ở comment cuối `index.html`
 - `noindex` — bản nháp, không để Google index
+
+## Trang thứ 2 — Dịch vụ bảo vệ khu công nghiệp (`/kcn/`)
+
+- Live: https://lanvi-commits.github.io/taybac-cong-ty-bao-ve/kcn/
+- Nguồn: `Design UX-UI/brands/bao-ve-tay-bac/mockups/2026-09-03_kcn-visual-semantic-mockup-v1.html` (bản 18/09)
+- Khác nguồn duy nhất: 22 link `href="/..."` → `https://baovengayvademtaybacsg.com/...`
