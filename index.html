@@ -2395,7 +2395,20 @@ p.prose { margin-top:18px; }
 @media (max-width:900px) { .ly-grid { grid-template-columns:1fr; } .why-media .ly-photo { position:relative; aspect-ratio:16/10; } }
 
 /* Bảng giá + quy trình 7 bước (user 18/12) */
-.gia-block { margin-top:28px; }
+.gia-tabs { display:inline-flex; gap:4px; margin-top:24px; padding:4px; border-radius:999px; background:var(--brand-bg); border:1px solid var(--brand-border); }
+.gia-tab { min-height:44px; padding:0 22px; border:0; border-radius:999px; background:none; cursor:pointer;
+  font:700 15px/1 var(--brand-heading); color:var(--brand-text); transition:background-color .2s ease-out, color .2s ease-out; }
+.gia-tab:hover { color:var(--brand-accent-hover); }
+.gia-tab[aria-selected="true"] { background:var(--brand-accent); color:var(--brand-on-accent); }
+.gia-tab:focus-visible { outline:2px solid var(--brand-accent); outline-offset:2px; }
+.gia-block[hidden] { display:none; }
+/* Hotline đỏ như nút gọi trên menu (user 18/12) */
+#bang-gia .hotline-pill { background:var(--brand-cta-hover); color:var(--brand-on-cta); box-shadow:0 6px 18px var(--brand-cta-glow); }
+#bang-gia .hotline-pill:hover, #bang-gia .hotline-pill:focus-visible { background:var(--brand-cta-active); box-shadow:0 10px 24px var(--brand-cta-glow); }
+#bang-gia .hotline-pill:active { background:var(--brand-cta-active); }
+#bang-gia .hotline-pill .hl-label, #bang-gia .hotline-pill .hl-num { color:var(--brand-on-cta); }
+#bang-gia .hotline-pill .hl-icon { background:var(--brand-on-cta); color:var(--brand-cta-hover); }
+.gia-block { margin-top:20px; }
 .gia-block h3 { color:var(--brand-accent); margin:0 0 8px; }
 .gia-block > p { margin:0 0 14px; }
 .gia-block td.gia { font-weight:700; white-space:nowrap; color:var(--brand-text); }
@@ -2815,7 +2828,11 @@ html { scroll-padding-top: 80px; }
         <p>Giá thuê dịch vụ bảo vệ tại Hóc Môn tính theo vị trí trực mỗi tháng, dao động từ <strong>16.000.000 đến 39.000.000 đồng cho 1 vị trí 24/24</strong> tuỳ số người, ca trực và tính chất mục tiêu.</p>
       </div>
       <!-- 2 bảng theo bài https://baovengayvademtaybacsg.com/gia-dich-vu-bao-ve/ (user 18/12) -->
-      <div class="gia-block">
+      <div class="gia-tabs" role="tablist" aria-label="Chọn cách tính giá">
+        <button class="gia-tab" type="button" role="tab" id="gt-thang" aria-controls="gp-thang" aria-selected="true">Theo tháng</button>
+        <button class="gia-tab" type="button" role="tab" id="gt-gio" aria-controls="gp-gio" aria-selected="false" tabindex="-1">Theo giờ</button>
+      </div>
+      <div class="gia-block" role="tabpanel" id="gp-thang" aria-labelledby="gt-thang">
         <h3 id="h3-gia-thang">Báo giá dịch vụ bảo vệ theo tháng</h3>
         <p>Dao động từ <strong>16.000.000 – 39.000.000 đ/tháng</strong> cho 1 vị trí, tùy loại hình mục tiêu bảo vệ:</p>
         <div class="tbl-scroll">
@@ -2833,7 +2850,7 @@ html { scroll-padding-top: 80px; }
           </table>
         </div>
       </div>
-      <div class="gia-block">
+      <div class="gia-block" role="tabpanel" id="gp-gio" aria-labelledby="gt-gio" hidden>
         <h3 id="h3-gia-gio">Báo giá dịch vụ bảo vệ theo giờ</h3>
         <p>Dao động từ <strong>23.000 – 55.000 đ/giờ</strong>, với nhiều khung giờ phục vụ (8h, 12h, 14h, 16h…) để tối ưu chi phí:</p>
         <div class="tbl-scroll">
@@ -2906,35 +2923,35 @@ html { scroll-padding-top: 80px; }
         <ul class="acc">
         <li class="acc-item is-open" data-vs-slot="1">
           <p class="acc-q"><button class="acc-btn" type="button" id="lyb-1" aria-expanded="true" aria-controls="lyp-1">1. Mạng lưới triển khai dịch vụ bảo vệ rộng khắp</button></p>
-          <div class="acc-panel" id="lyp-1" role="region" aria-labelledby="lyb-1"><p>Bảo vệ Ngày &amp; Đêm - CN Tây Bắc Sài Gòn triển khai dịch vụ bảo vệ tại Hóc Môn, TP.HCM và các tỉnh lân cận như Tây Ninh, Long An, Đồng Nai, Bình Dương. Phạm vi hoạt động rộng giúp công ty chủ động bố trí nhân sự, tổ chức lực lượng và điều phối nghiệp vụ bảo vệ tại Hóc Môn cũng như các khu vực lân cận. Qua đó, đáp ứng yêu cầu an ninh cho nhiều loại hình mục tiêu như khu công nghiệp, nhà máy, xí nghiệp, kho bãi, tòa nhà, văn phòng và khu dân cư.</p></div>
+          <div class="acc-panel" id="lyp-1" role="region" aria-labelledby="lyb-1"><p>Bảo vệ Ngày &amp; Đêm - CN Tây Bắc Sài Gòn triển khai dịch vụ tại Hóc Môn, TP.HCM và các tỉnh lân cận như Tây Ninh, Long An, Đồng Nai, Bình Dương. Nhờ đó, công ty chủ động bố trí, điều phối nhân sự cho khu công nghiệp, nhà máy, kho bãi, tòa nhà, văn phòng và khu dân cư.</p></div>
         </li>
         <li class="acc-item" data-vs-slot="2">
           <p class="acc-q"><button class="acc-btn" type="button" id="lyb-2" aria-expanded="false" aria-controls="lyp-2">2. Chính sách giá dịch vụ linh hoạt, tối ưu chi phí vận hành</button></p>
-          <div class="acc-panel" id="lyp-2" role="region" aria-labelledby="lyb-2" hidden><p>Công ty xây dựng các phương án cho thuê bảo vệ tại Hóc Môn với mức chi phí từ phổ thông đến cao cấp, căn cứ vào quy mô mục tiêu, số lượng nhân sự, thời gian trực và yêu cầu nghiệp vụ của từng khách hàng. Bên cạnh việc bố trí lực lượng, công ty đảm nhận tuyển dụng, đào tạo, trang bị đồng phục và quản lý chế độ nhân sự theo thỏa thuận. Nhờ đó, doanh nghiệp, nhà máy, cửa hàng và cơ sở kinh doanh tại Hóc Môn có thể tối ưu chi phí nhân sự, giảm tải công việc quản trị và tập trung nguồn lực cho hoạt động kinh doanh cốt lõi.</p></div>
+          <div class="acc-panel" id="lyp-2" role="region" aria-labelledby="lyb-2" hidden><p>Chi phí thuê bảo vệ tại Hóc Môn có nhiều mức từ phổ thông đến cao cấp, tính theo quy mô mục tiêu, số nhân sự, thời gian trực và yêu cầu nghiệp vụ. Công ty lo tuyển dụng, đào tạo, đồng phục và chế độ nhân sự, giúp doanh nghiệp tối ưu chi phí và giảm việc quản trị.</p></div>
         </li>
         <li class="acc-item" data-vs-slot="3">
           <p class="acc-q"><button class="acc-btn" type="button" id="lyb-3" aria-expanded="false" aria-controls="lyp-3">3. Đội ngũ nhân viên bảo vệ được tuyển chọn và đào tạo bài bản</button></p>
-          <div class="acc-panel" id="lyp-3" role="region" aria-labelledby="lyb-3" hidden><p>Nhân viên bảo vệ được tuyển chọn dựa trên các tiêu chí về lý lịch, sức khỏe, phẩm chất đạo đức và năng lực đáp ứng công việc. Trước khi nhận nhiệm vụ tại các mục tiêu ở Hóc Môn, nhân sự được huấn luyện nghiệp vụ bảo vệ, kỹ năng kiểm soát người và phương tiện ra vào, tuần tra kiểm soát, phòng ngừa rủi ro và xử lý tình huống phát sinh. Công ty cũng chú trọng bồi dưỡng định kỳ về tác phong, giao tiếp, ý thức kỷ luật và trách nhiệm nghề nghiệp, giúp lực lượng bảo vệ thực hiện đúng phương án bảo vệ và quy trình tác nghiệp tại từng mục tiêu.</p></div>
+          <div class="acc-panel" id="lyp-3" role="region" aria-labelledby="lyb-3" hidden><p>Nhân viên được tuyển chọn theo lý lịch, sức khỏe, phẩm chất đạo đức và năng lực. Trước khi nhận mục tiêu tại Hóc Môn, nhân sự được huấn luyện kiểm soát ra vào, tuần tra, phòng ngừa rủi ro, xử lý tình huống và được bồi dưỡng định kỳ về tác phong, kỷ luật.</p></div>
         </li>
         <li class="acc-item" data-vs-slot="4">
           <p class="acc-q"><button class="acc-btn" type="button" id="lyb-4" aria-expanded="false" aria-controls="lyp-4">4. Kiểm soát chất lượng dịch vụ và ứng phó sự cố 24/7</button></p>
-          <div class="acc-panel" id="lyp-4" role="region" aria-labelledby="lyb-4" hidden><p>Bảo vệ Ngày &amp; Đêm - CN Tây Bắc Sài Gòn duy trì bộ phận kiểm tra chất lượng để giám sát hoạt động của nhân viên tại các mục tiêu bảo vệ Hóc Môn thông qua những đợt kiểm tra định kỳ và đột xuất. Song song đó, lực lượng cơ động trực 24/7, sẵn sàng hỗ trợ tăng cường nhân sự, phối hợp xử lý các tình huống khẩn cấp và sự cố an ninh. Cơ chế giám sát và hỗ trợ tại hiện trường giúp duy trì quân số, chấn chỉnh tác phong và kịp thời khắc phục thiếu sót trong quá trình tác nghiệp. Công ty cam kết phối hợp xử lý sự cố trong phạm vi trách nhiệm và thỏa thuận dịch vụ, không phát sinh chi phí hỗ trợ ngoài thỏa thuận.</p></div>
+          <div class="acc-panel" id="lyp-4" role="region" aria-labelledby="lyb-4" hidden><p>Bộ phận kiểm tra chất lượng giám sát nhân viên tại các mục tiêu ở Hóc Môn qua những đợt kiểm tra định kỳ và đột xuất. Lực lượng cơ động trực 24/7, sẵn sàng tăng cường nhân sự và phối hợp xử lý sự cố, không phát sinh chi phí hỗ trợ ngoài thỏa thuận.</p></div>
         </li>
         <li class="acc-item" data-vs-slot="5">
           <p class="acc-q"><button class="acc-btn" type="button" id="lyb-5" aria-expanded="false" aria-controls="lyp-5">5. Hệ thống quản lý chất lượng theo tiêu chuẩn ISO 9001:2015</button></p>
-          <div class="acc-panel" id="lyp-5" role="region" aria-labelledby="lyb-5" hidden><p>Bảo vệ Ngày &amp; Đêm áp dụng hệ thống quản lý chất lượng theo tiêu chuẩn ISO 9001:2015, được tổ chức WCERT cấp năm 2025. Hệ thống này hỗ trợ chuẩn hóa quy trình cung cấp dịch vụ, kiểm soát hoạt động nghiệp vụ, phân định trách nhiệm và theo dõi hiệu quả thực hiện tại từng mục tiêu, bao gồm các vị trí bảo vệ ở Hóc Môn. Đồng thời, việc đánh giá và cải tiến quy trình giúp nâng cao tính nhất quán trong vận hành, duy trì chất lượng phục vụ và đáp ứng tốt hơn yêu cầu của khách hàng.</p></div>
+          <div class="acc-panel" id="lyp-5" role="region" aria-labelledby="lyb-5" hidden><p>Bảo vệ Ngày &amp; Đêm áp dụng hệ thống quản lý chất lượng ISO 9001:2015 do tổ chức WCERT cấp năm 2025. Hệ thống giúp chuẩn hóa quy trình, phân định trách nhiệm và theo dõi hiệu quả thực hiện tại từng mục tiêu, bao gồm các vị trí bảo vệ ở Hóc Môn.</p></div>
         </li>
         <li class="acc-item" data-vs-slot="6">
           <p class="acc-q"><button class="acc-btn" type="button" id="lyb-6" aria-expanded="false" aria-controls="lyp-6">6. Ứng dụng công nghệ và trang thiết bị hỗ trợ an ninh</button></p>
-          <div class="acc-panel" id="lyp-6" role="region" aria-labelledby="lyb-6" hidden><p>Bảo vệ Ngày &amp; Đêm - CN Tây Bắc Sài Gòn chú trọng ứng dụng công nghệ và trang thiết bị hỗ trợ nghiệp vụ phù hợp với đặc thù từng mục tiêu bảo vệ tại Hóc Môn. Các công cụ phục vụ tuần tra, giám sát, kiểm soát ra vào và xử lý tình huống được lựa chọn theo yêu cầu thực tế, góp phần nâng cao hiệu quả kiểm soát an ninh. Bên cạnh năng lực nghiệp vụ, công ty còn chú trọng trang bị đồng phục, công cụ hỗ trợ và xây dựng tác phong làm việc chuyên nghiệp, tạo hình ảnh thống nhất cho lực lượng bảo vệ tại mục tiêu.</p></div>
+          <div class="acc-panel" id="lyp-6" role="region" aria-labelledby="lyb-6" hidden><p>Công cụ tuần tra, giám sát, kiểm soát ra vào và xử lý tình huống được lựa chọn theo đặc thù từng mục tiêu tại Hóc Môn. Lực lượng bảo vệ được trang bị đồng phục, công cụ hỗ trợ và tác phong chuyên nghiệp, tạo hình ảnh thống nhất tại mục tiêu.</p></div>
         </li>
         <li class="acc-item" data-vs-slot="7">
           <p class="acc-q"><button class="acc-btn" type="button" id="lyb-7" aria-expanded="false" aria-controls="lyp-7">7. Uy tín, trách nhiệm và chính sách bảo hiểm trách nhiệm nghề nghiệp</button></p>
-          <div class="acc-panel" id="lyp-7" role="region" aria-labelledby="lyb-7" hidden><p>Công ty đề cao trách nhiệm trong quá trình thực hiện hợp đồng cung cấp dịch vụ bảo vệ Hóc Môn, chủ động phối hợp xác minh, xử lý và khắc phục các sự cố phát sinh trong phạm vi cung cấp dịch vụ. Đặc biệt, Bảo vệ Ngày &amp; Đêm có bảo hiểm trách nhiệm nghề nghiệp với mức trách nhiệm lên đến 26 tỷ đồng/vụ. Đây là cơ sở hỗ trợ bảo vệ quyền lợi khách hàng khi xảy ra sự kiện thuộc phạm vi bảo hiểm, theo các điều khoản và điều kiện bảo hiểm tương ứng.</p></div>
+          <div class="acc-panel" id="lyp-7" role="region" aria-labelledby="lyb-7" hidden><p>Công ty chủ động phối hợp xác minh, xử lý và khắc phục sự cố phát sinh trong phạm vi hợp đồng. Bảo vệ Ngày &amp; Đêm có bảo hiểm trách nhiệm nghề nghiệp với mức trách nhiệm lên đến 26 tỷ đồng/vụ, hỗ trợ bảo vệ quyền lợi khách hàng theo điều khoản bảo hiểm.</p></div>
         </li>
         <li class="acc-item" data-vs-slot="8">
           <p class="acc-q"><button class="acc-btn" type="button" id="lyb-8" aria-expanded="false" aria-controls="lyp-8">8. Chính sách chăm sóc và hỗ trợ khách hàng xuyên suốt</button></p>
-          <div class="acc-panel" id="lyp-8" role="region" aria-labelledby="lyb-8" hidden><p>Không chỉ tập trung vào quá trình triển khai dịch vụ bảo vệ tại Hóc Môn, công ty còn chú trọng chăm sóc khách hàng và hậu mãi trong suốt thời gian hợp tác. Mọi phản ánh, kiến nghị và yêu cầu điều chỉnh về chất lượng dịch vụ đều được tiếp nhận, ghi nhận và chuyển đến bộ phận phụ trách để kiểm tra, xử lý. Việc theo dõi mức độ hài lòng, khắc phục các điểm chưa phù hợp và cải tiến phương án bảo vệ giúp duy trì chất lượng vận hành, đồng thời xây dựng mối quan hệ hợp tác lâu dài với khách hàng.</p></div>
+          <div class="acc-panel" id="lyp-8" role="region" aria-labelledby="lyb-8" hidden><p>Trong suốt thời gian hợp tác, mọi phản ánh, kiến nghị về chất lượng dịch vụ đều được tiếp nhận và chuyển đến bộ phận phụ trách xử lý. Công ty theo dõi mức độ hài lòng, khắc phục điểm chưa phù hợp và cải tiến phương án bảo vệ để hợp tác lâu dài.</p></div>
         </li>
         </ul>
       </div>
@@ -3765,6 +3782,26 @@ html { scroll-padding-top: 80px; }
     p.addEventListener('mouseleave', an); p.addEventListener('blur', an);
   });
   document.addEventListener('click', an);
+})();
+</script>
+<script>
+/* Tab bảng giá (user 18/12) */
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.gia-tab'));
+  function chon(t, focus) {
+    tabs.forEach(function (x) {
+      var on = x === t, pn = document.getElementById(x.getAttribute('aria-controls'));
+      x.setAttribute('aria-selected', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1; pn.hidden = !on;
+    });
+    if (focus) t.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { chon(t); });
+    t.addEventListener('keydown', function (e) {
+      var k = e.key, j = k === 'ArrowRight' ? i + 1 : k === 'ArrowLeft' ? i - 1 : k === 'Home' ? 0 : k === 'End' ? tabs.length - 1 : null;
+      if (j === null) return; e.preventDefault(); chon(tabs[(j + tabs.length) % tabs.length], true);
+    });
+  });
 })();
 </script>
 <script>
