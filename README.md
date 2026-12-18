@@ -12,4 +12,5 @@ Bản mockup Page `/cong-ty-bao-ve/hoc-mon/` để review.
 
 - Live: https://lanvi-commits.github.io/taybac-cong-ty-bao-ve/kcn/
 - Nguồn: `Design UX-UI/brands/bao-ve-tay-bac/mockups/2026-09-03_kcn-visual-semantic-mockup-v1.html` (bản 18/09)
-- Khác nguồn duy nhất: 22 link `href="/..."` → `https://baovengayvademtaybacsg.com/...`
+- Khác nguồn duy nhất: link `href="/..."` → `https://baovengayvademtaybacsg.com/...` (16 link sau khi thay menu)
+- 18/12: menu thay đúng menu site thật (Giới thiệu · Dịch vụ ▾ · Công ty bảo vệ ▾ · Báo giá ▾ · Blog ▾ · Tuyển dụng · Liên hệ), KCN có cấp 3 6 KCN; sửa thẳng ở file nguồn (bản cũ: `.bak-truoc-menu-2026-12-18`)
