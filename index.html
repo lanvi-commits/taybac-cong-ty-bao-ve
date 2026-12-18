@@ -2538,6 +2538,9 @@ p.prose { margin-top:18px; }
 .hotline-pill { zoom:.85; padding-block:11px; } /* user 18/12: cao lên 1 xíu (gốc 7px) */
 /* mobile nút gốc cao 46px → chỉ co .96 để giữ vùng chạm ≥44px */
 @media (max-width:767px) { .hotline-pill { zoom:.96; } }
+/* nút Xem trên Google Maps = đúng khổ nút gọi hotline-pill (user 18/12): desktop 298×55, mobile 252×52 */
+.area-map .am-btn { display:flex; justify-content:center; width:298px; max-width:100%; min-height:55px; margin-inline:auto; padding-block:0; border-radius:999px; }
+@media (max-width:767px) { .area-map .am-btn { width:252px; min-height:52px; } }
 
 /* =====================================================================
    MỤC LỤC v2 (18/12) — bố cục theo mẫu user, màu theo tông hero #326C97.
