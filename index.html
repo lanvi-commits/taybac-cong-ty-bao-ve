@@ -2530,9 +2530,8 @@ p.prose { margin-top:18px; }
 }
 @media (prefers-reduced-motion: reduce) { .sub-toggle svg { transition:none; } }
 
-/* CTA khối khu vực = nút gọi menu (user 18/12); menu ẩn .head-tel ở mobile nên mở lại cho bản này */
+/* CTA khối khu vực căn giữa cột (user 18/12) */
 .kv-cta { margin-top:22px; display:flex; justify-content:center; }
-@media (max-width:767px) { .head-tel.kv-tel { display:inline-flex; } }
 
 /* =====================================================================
    MỤC LỤC v2 (18/12) — bố cục theo mẫu user, màu theo tông hero #326C97.
@@ -2825,7 +2824,17 @@ html { scroll-padding-top: 80px; }
             <li class="loc-row" data-k="cho"><button class="loc-btn" type="button" id="locb-2" aria-expanded="false" aria-controls="locp-2"><span class="loc-name">Chợ đầu mối nông sản thực phẩm Hóc Môn</span><span class="loc-dist">khoảng 4 km</span></button><div class="loc-panel" id="locp-2" role="region" aria-labelledby="locb-2" hidden><p>Cách trụ sở khoảng 4 km đường bộ.</p></div></li>
             <li class="loc-row" data-k="ans"><button class="loc-btn" type="button" id="locb-3" aria-expanded="false" aria-controls="locp-3"><span class="loc-name">Ngã tư An Sương – Quốc lộ 22</span><span class="loc-dist">khoảng 6 km</span></button><div class="loc-panel" id="locp-3" role="region" aria-labelledby="locb-3" hidden><p>Cách trụ sở khoảng 6 km đường bộ.</p></div></li>
           </ul>
-          <div class="kv-cta"><button class="head-tel kv-tel cta-oc" type="button" onclick="location.href='tel:0931638768'" aria-label="Gọi hotline 0931 638 768"><span class="ht-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5L16 12l4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4 6.2 2 2 0 0 1 6 4Z"/><path d="M15 4.5a5 5 0 0 1 4 4"/><path d="M14.5 1.8a8 8 0 0 1 6.7 6.7"/></svg></span><span class="ht-txt"><span class="ht-lab">Gọi ngay để được tư vấn miễn phí</span><span class="ht-num">0931 638 768</span></span></button></div>
+          <div class="hotline-cta kv-cta">
+        <button class="hotline-pill cta-oc" type="button" onclick="location.href='tel:0931638768'">
+          <span class="hl-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5L16 12l4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4 6.2 2 2 0 0 1 6 4Z"/><path d="M15 4.5a5 5 0 0 1 4 4"/><path d="M14.5 1.8a8 8 0 0 1 6.7 6.7"/></svg>
+          </span>
+          <span class="hl-vach" aria-hidden="true"></span>
+          <span class="hl-label">Hot<br>line</span>
+          <span class="hl-vach" aria-hidden="true"></span>
+          <span class="hl-num">0931 638 768</span>
+        </button>
+      </div>
         </div>
         <figure class="area-map">
           <div class="am-wrap">
