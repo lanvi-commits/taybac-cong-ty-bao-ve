@@ -2258,7 +2258,9 @@ p.prose { margin-top:18px; }
 .gg-vach { background:var(--brand-accent-line); }
 .hm-more { color:var(--brand-accent-hover); }
 .hm-badges li { color:var(--brand-text); }
-.hb-ico { background:var(--brand-accent); color:var(--brand-on-accent); }
+/* Tick badge xanh lá như trang chủ (user 18/12) — cùng mã #1A9E5C của .tb-check trang chủ */
+:root { --brand-hm-check: #1A9E5C; }
+.hb-ico { background:var(--brand-hm-check); color:var(--brand-on-accent); }
 .hm-badges .tip-btn { color:var(--brand-muted); border-color:var(--brand-accent-line); }
 .hm-badges .tip-btn:hover, .hm-badges .tip-btn:focus-visible { color:var(--brand-accent); border-color:var(--brand-accent); }
 /* Zalo = nút PHỤ của brand: viền #027BAF, không nền đặc (đỏ là hành động chính) */
