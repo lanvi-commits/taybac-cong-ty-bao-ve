@@ -2613,12 +2613,15 @@ html { scroll-padding-top: 80px; }
 /* Bảng giá dạng ảnh (user 18/12) */
 .gia-intro { max-width:860px; margin:0 auto; }
 .gia-intro > p { margin:0 0 10px; }
-.gia-2loai { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:4px 0 12px; }
-@media (max-width:560px) { .gia-2loai { grid-template-columns:1fr; } }
-.g2-card { display:flex; flex-direction:column; gap:2px; padding:14px 18px; background:var(--brand-bg); border:1px solid var(--brand-border); border-left:4px solid var(--brand-cta-hover); border-radius:14px; }
-.g2-lab { font-size:14px; font-weight:700; letter-spacing:.02em; color:var(--brand-accent-hover); }
-.g2-num { font-family:var(--brand-heading); font-size:clamp(22px,2.4vw,28px); font-weight:800; line-height:1.2; color:var(--brand-cta-hover); }
-.g2-unit { font-size:14px; color:var(--brand-muted); }
+.gia-menu { margin:6px 0 14px; border-top:2px solid var(--brand-accent-hover); border-bottom:2px solid var(--brand-accent-hover); }
+.gm-row { display:grid; grid-template-columns:auto 1fr auto; align-items:baseline; column-gap:12px; padding:12px 2px; }
+.gm-row + .gm-row { border-top:1px solid var(--brand-border); }
+.gm-row dt { font-size:17px; font-weight:700; color:var(--brand-text); }
+.gm-dots { height:0; border-bottom:2px dotted #b4bdc7; }
+.gm-price { margin:0; font-family:var(--brand-heading); font-size:clamp(20px,2.2vw,24px); font-weight:800; color:var(--brand-cta-hover); white-space:nowrap; }
+.gm-price small { margin-left:4px; font-family:var(--brand-body, inherit); font-size:14px; font-weight:600; color:var(--brand-muted); }
+.gm-sub { grid-column:1 / -1; margin:2px 0 0; font-size:14px; color:var(--brand-muted); }
+@media (max-width:560px) { .gm-row { grid-template-columns:1fr; } .gm-dots { display:none; } .gm-price { margin-top:2px; } }
 .gia-intro .g2-note { margin:0; font-size:15px; color:var(--brand-muted); }
 .gia-imgs { max-width:720px; margin:18px auto 0; }
 .gia-2col { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:24px; align-items:start; margin-top:18px; }
@@ -2786,10 +2789,11 @@ html { scroll-padding-top: 80px; }
              Nội dung rút gọn từ 4 đoạn user gửi; bản đầy đủ nằm trong tooltip.
              Dấu ✓ dùng --brand-gold (cùng màu sao) — brand không có màu xanh lá. -->
         <ul class="hm-badges" aria-label="Cam kết dịch vụ">
-          <li><span class="hb-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="hb-lab">Đội ngũ chuyên nghiệp</span><span class="tip"><button class="tip-btn" type="button" aria-describedby="tip-tb1" aria-label="Giải thích: Đội ngũ chuyên nghiệp">i</button><span class="tip-bubble" role="tooltip" id="tip-tb1">Nhân viên được kiểm tra <strong>lý lịch, sức khỏe, phẩm chất đạo đức</strong> trước khi tuyển, huấn luyện nghiệp vụ chuyên sâu và bồi dưỡng định kỳ kỹ năng kiểm soát an ninh, xử lý tình huống, tác phong theo đặc thù từng mục tiêu.</span></span></li>
-          <li><span class="hb-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="hb-lab">Giám sát 24/7</span><span class="tip"><button class="tip-btn" type="button" aria-describedby="tip-tb2" aria-label="Giải thích: Giám sát 24/7">i</button><span class="tip-bubble" role="tooltip" id="tip-tb2">Bộ phận kiểm tra chất lượng cùng <strong>lực lượng cơ động trực 24/7</strong>: kiểm tra đột xuất, tăng cường nhân sự khi cần và phối hợp xử lý tình huống khẩn cấp, khắc phục kịp thời vấn đề phát sinh.</span></span></li>
-          <li><span class="hb-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="hb-lab">Bảo hiểm đến 22 tỷ/vụ</span><span class="tip"><button class="tip-btn" type="button" aria-describedby="tip-tb3" aria-label="Giải thích: Bảo hiểm đến 22 tỷ/vụ">i</button><span class="tip-bubble" role="tooltip" id="tip-tb3">Bảo hiểm trách nhiệm nghề nghiệp với mức trách nhiệm lên đến <strong>22 tỷ đồng/vụ</strong>, bảo vệ quyền lợi khách hàng trước rủi ro thuộc phạm vi bảo hiểm, theo điều khoản và điều kiện của hợp đồng bảo hiểm.</span></span></li>
-          <li><span class="hb-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="hb-lab">Chuẩn ISO 9001:2015</span><span class="tip"><button class="tip-btn" type="button" aria-describedby="tip-tb4" aria-label="Giải thích: Chuẩn ISO 9001:2015">i</button><span class="tip-bubble" role="tooltip" id="tip-tb4">Hệ thống quản lý chất lượng <strong>ISO 9001:2015 do WCERT cấp năm 2025</strong>: chuẩn hóa quy trình từ tổ chức nhân sự, triển khai nghiệp vụ đến kiểm soát và cải tiến chất lượng dịch vụ.</span></span></li>
+        <!-- user 18/12: 4 badge theo trang chủ (thứ tự: tiêu chuẩn, đội ngũ, bảo hiểm, công nghệ) -->
+          <li><span class="hb-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="hb-lab">Tiêu chuẩn chất lượng ISO 9001:2015</span><span class="tip"><button class="tip-btn" type="button" aria-describedby="tip-tb1" aria-label="Giải thích: Tiêu chuẩn chất lượng ISO 9001:2015">i</button><span class="tip-bubble" role="tooltip" id="tip-tb1">Hệ thống quản lý chất lượng <strong>ISO 9001:2015 do WCERT cấp năm 2025</strong>: chuẩn hóa quy trình từ tổ chức nhân sự, triển khai nghiệp vụ đến kiểm soát và cải tiến chất lượng dịch vụ.</span></span></li>
+          <li><span class="hb-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="hb-lab">Đội ngũ chuyên nghiệp</span><span class="tip"><button class="tip-btn" type="button" aria-describedby="tip-tb2" aria-label="Giải thích: Đội ngũ chuyên nghiệp">i</button><span class="tip-bubble" role="tooltip" id="tip-tb2">Nhân viên được kiểm tra <strong>lý lịch, sức khỏe, phẩm chất đạo đức</strong> trước khi tuyển, huấn luyện nghiệp vụ chuyên sâu và bồi dưỡng định kỳ kỹ năng kiểm soát an ninh, xử lý tình huống, tác phong theo đặc thù từng mục tiêu.</span></span></li>
+          <li><span class="hb-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="hb-lab">Bảo hiểm trách nhiệm lên đến 22 tỷ/vụ</span><span class="tip"><button class="tip-btn" type="button" aria-describedby="tip-tb3" aria-label="Giải thích: Bảo hiểm trách nhiệm lên đến 22 tỷ/vụ">i</button><span class="tip-bubble" role="tooltip" id="tip-tb3">Bảo hiểm trách nhiệm nghề nghiệp với mức trách nhiệm lên đến <strong>22 tỷ đồng/vụ</strong>, bảo vệ quyền lợi khách hàng trước rủi ro thuộc phạm vi bảo hiểm, theo điều khoản và điều kiện của hợp đồng bảo hiểm.</span></span></li>
+          <li><span class="hb-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="hb-lab">Ứng dụng công nghệ và trang thiết bị hiện đại</span><span class="tip"><button class="tip-btn" type="button" aria-describedby="tip-tb4" aria-label="Giải thích: Ứng dụng công nghệ và trang thiết bị hiện đại">i</button><span class="tip-bubble" role="tooltip" id="tip-tb4"><strong>Công nghệ và thiết bị an ninh hiện đại</strong> được ứng dụng phù hợp với từng mục tiêu, nâng cao hiệu quả giám sát và triển khai bảo vệ. Công cụ hỗ trợ, thiết bị an ninh và văn phòng phẩm nghiệp vụ do công ty trang bị, khách hàng không phải đầu tư thêm.</span></span></li>
         </ul>
 
         <div class="hero-cta">
@@ -2930,10 +2934,11 @@ html { scroll-padding-top: 80px; }
       <!-- User 18/12: format lại đoạn "giá chia 2 loại" thành 2 thẻ giá (user cho phép đổi nội dung) -->
       <div class="gia-intro">
         <p>Giá thuê dịch vụ bảo vệ tại Hóc Môn của Bảo vệ Ngày &amp; Đêm – CN Tây Bắc Sài Gòn (gói Standard) được chia thành 2 loại:</p>
-        <div class="gia-2loai">
-          <div class="g2-card"><span class="g2-lab">Trực 24/24</span><strong class="g2-num">21 – 23 triệu</strong><span class="g2-unit">/vị trí/tháng, trực 7 ngày/tuần · mục tiêu 24/7: 22 triệu</span></div>
-          <div class="g2-card"><span class="g2-lab">Trực theo ca 8 – 16 giờ/ngày</span><strong class="g2-num">8 – 17 triệu</strong><span class="g2-unit">/vị trí/tháng, trực 7 ngày/tuần · tùy số giờ trực</span></div>
-        </div>
+        <!-- User 18/12: bỏ 2 thẻ giá (trông "AI") → bảng giá kiểu menu, hàng chấm nối tên – giá -->
+        <dl class="gia-menu">
+          <div class="gm-row"><dt>Trực 24/24</dt><span class="gm-dots" aria-hidden="true"></span><dd class="gm-price">21 – 23 triệu<small>/vị trí/tháng</small></dd><dd class="gm-sub">Trực 7 ngày/tuần · mục tiêu 24/7: 22 triệu</dd></div>
+          <div class="gm-row"><dt>Trực theo ca 8 – 16 giờ/ngày</dt><span class="gm-dots" aria-hidden="true"></span><dd class="gm-price">8 – 17 triệu<small>/vị trí/tháng</small></dd><dd class="gm-sub">Trực 7 ngày/tuần · tùy số giờ trực mỗi ngày</dd></div>
+        </dl>
         <p class="g2-note">Giá chưa gồm VAT, không phát sinh chi phí khác. Mức chính xác phụ thuộc số lượng nhân viên bảo vệ, yêu cầu và tính chất công việc tại mục tiêu, được chốt sau khi công ty khảo sát thực tế.</p>
       </div>
       <!-- User 18/12: chia 2 cột — trái bảng giá Standard, phải tool tính giá (số liệu = bảng giá user gửi) -->
