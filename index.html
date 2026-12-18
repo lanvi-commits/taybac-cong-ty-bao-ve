@@ -2532,6 +2532,10 @@ p.prose { margin-top:18px; }
 
 /* CTA khối khu vực căn giữa cột (user 18/12) */
 .kv-cta { margin-top:22px; display:flex; justify-content:center; }
+/* 2 nút hotline-pill (khối khu vực + Bảng giá) nhỏ lại ~15% (user 18/12). zoom co cả icon, chữ, bóng và chỗ chiếm trong layout */
+.hotline-pill { zoom:.85; }
+/* mobile nút gốc cao 46px → chỉ co .96 để giữ vùng chạm ≥44px */
+@media (max-width:767px) { .hotline-pill { zoom:.96; } }
 
 /* =====================================================================
    MỤC LỤC v2 (18/12) — bố cục theo mẫu user, màu theo tông hero #326C97.
