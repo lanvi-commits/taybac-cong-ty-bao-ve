@@ -2765,6 +2765,15 @@ main .sec-head, main .compact .sec-head { margin-bottom:18px; } main #bang-gia .
 #dang-ky .qf-form textarea { min-height:76px; }
 #dang-ky .qf-need label { font-size:16px; }
 #dang-ky .qf-submit { min-height:48px; }
+/* user 18/12: form hơi nhỏ → to ra xíu. Thẻ trắng cao bằng cột trái (hết hở trên/dưới), ô nhập và chữ lớn hơn. */
+#dang-ky .qf-card { align-self:stretch; display:flex; flex-direction:column; justify-content:center; padding:26px 30px; }
+#dang-ky .qf-form { gap:14px 16px; }
+#dang-ky .qf-form label { margin-bottom:6px; font-size:15px; }
+#dang-ky .qf-form input, #dang-ky .qf-form select, #dang-ky .qf-form textarea { min-height:48px; padding:10px 14px; font-size:16px; }
+#dang-ky .qf-form textarea { min-height:100px; }
+#dang-ky .qf-need label { font-size:17px; }
+#dang-ky .qf-submit { min-height:54px; font-size:17px; }
+@media (max-width:560px) { #dang-ky .qf-card { padding:20px 18px; } }
 
 /* Danh bạ: hiệu ứng bảng (user 18/12) */
 #danh-ba tbody tr { transition:background-color .2s ease, box-shadow .2s ease; }
