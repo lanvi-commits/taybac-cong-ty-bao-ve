@@ -2237,8 +2237,7 @@ p.prose { margin-top:18px; }
 .hm-hero-text { max-width:none; }  /* user 18/12: kéo dài ra gần mép khối ảnh */
 .hm-hero.is-clamp .hm-hero-text { max-height:none; overflow:visible; -webkit-mask-image:none; mask-image:none; }
 .hm-hero.is-clamp:not(.is-open) .hm-hero-text .hero-sub { display:none; }
-.hm-hero.is-clamp:not(.is-open) .hm-hero-text .lead { display:-webkit-box; -webkit-box-orient:vertical;
-  -webkit-line-clamp:3; line-clamp:3; overflow:hidden; margin:0; }
+.hm-hero.is-clamp:not(.is-open) .hm-hero-text .lead { margin:0; }  /* user 18/12: đoạn 1 hiện đủ, chỉ đoạn 2 nằm trong "Xem thêm" */
 @media (max-width:900px) {
   .hm-hero { grid-template-columns:1fr; }
   .hm-hero-main { padding-inline:var(--brand-pad-x); }
