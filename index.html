@@ -2171,6 +2171,18 @@ p.prose { margin-top:18px; }
 .hm-hero.is-open .hm-more svg { transform:rotate(180deg); }
 .hm-more:hover span { text-decoration:underline; text-underline-offset:4px; }
 .hm-hero .hero-cta { margin-top:8px; flex-wrap:wrap; }
+.hm-badges { list-style:none; margin:10px 0 6px; padding:0; display:grid;
+  grid-template-columns:repeat(2, max-content); gap:10px 32px; }
+.hm-badges li { display:flex; align-items:center; gap:9px; color:var(--brand-on-dark);
+  font-family:var(--brand-heading); font-size:15px; font-weight:700; line-height:1.3; }
+.hb-ico { flex:none; display:grid; place-items:center; width:22px; height:22px; border-radius:50%;
+  background:var(--brand-gold); color:var(--brand-navy); }
+.hb-ico svg { width:13px; height:13px; }
+.hm-badges .tip { margin-left:0; }
+.hm-badges .tip-btn { color:var(--brand-hm-text-soft); border-color:var(--brand-dark-line); }
+.hm-badges .tip-btn:hover, .hm-badges .tip-btn:focus-visible { color:var(--brand-on-dark); border-color:var(--brand-on-dark); }
+.hm-badges .tip-bubble { font-family:var(--brand-body); }
+@media (max-width:479px) { .hm-badges { grid-template-columns:1fr; gap:8px; } .hm-badges li { font-size:14px; } }
 .hm-hero .btn { text-transform:uppercase; letter-spacing:.04em; font-size:15px; padding:13px 20px; }
 .hm-hero .btn-line { color:var(--brand-on-dark); border-color:var(--brand-on-dark); background:transparent; }
 .hm-hero .btn-line:hover { background:var(--brand-dark-soft); }
@@ -2351,6 +2363,16 @@ p.prose { margin-top:18px; }
           <span>Xem thêm</span>
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </button>
+
+        <!-- TRUST BADGE (18/12, theo mẫu user gửi): ✓ + nhãn ngắn + ⓘ.
+             Nội dung rút gọn từ 4 đoạn user gửi; bản đầy đủ nằm trong tooltip.
+             Dấu ✓ dùng --brand-gold (cùng màu sao) — brand không có màu xanh lá. -->
+        <ul class="hm-badges" aria-label="Cam kết dịch vụ">
+          <li><span class="hb-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="hb-lab">Tuyển chọn, đào tạo bài bản</span><span class="tip"><button class="tip-btn" type="button" aria-describedby="tip-tb1" aria-label="Giải thích: Tuyển chọn, đào tạo bài bản">i</button><span class="tip-bubble" role="tooltip" id="tip-tb1">Nhân viên được kiểm tra <strong>lý lịch, sức khỏe, phẩm chất đạo đức</strong> trước khi tuyển, huấn luyện nghiệp vụ chuyên sâu và bồi dưỡng định kỳ kỹ năng kiểm soát an ninh, xử lý tình huống, tác phong theo đặc thù từng mục tiêu.</span></span></li>
+          <li><span class="hb-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="hb-lab">Giám sát, ứng cứu 24/7</span><span class="tip"><button class="tip-btn" type="button" aria-describedby="tip-tb2" aria-label="Giải thích: Giám sát, ứng cứu 24/7">i</button><span class="tip-bubble" role="tooltip" id="tip-tb2">Bộ phận kiểm tra chất lượng cùng <strong>lực lượng cơ động trực 24/7</strong>: kiểm tra đột xuất, tăng cường nhân sự khi cần và phối hợp xử lý tình huống khẩn cấp, khắc phục kịp thời vấn đề phát sinh.</span></span></li>
+          <li><span class="hb-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="hb-lab">Bảo hiểm đến 26 tỷ/vụ</span><span class="tip"><button class="tip-btn" type="button" aria-describedby="tip-tb3" aria-label="Giải thích: Bảo hiểm đến 26 tỷ/vụ">i</button><span class="tip-bubble" role="tooltip" id="tip-tb3">Bảo hiểm trách nhiệm nghề nghiệp với mức trách nhiệm lên đến <strong>26 tỷ đồng/vụ</strong>, bảo vệ quyền lợi khách hàng trước rủi ro thuộc phạm vi bảo hiểm, theo điều khoản và điều kiện của hợp đồng bảo hiểm.</span></span></li>
+          <li><span class="hb-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="hb-lab">Chuẩn ISO 9001:2015</span><span class="tip"><button class="tip-btn" type="button" aria-describedby="tip-tb4" aria-label="Giải thích: Chuẩn ISO 9001:2015">i</button><span class="tip-bubble" role="tooltip" id="tip-tb4">Hệ thống quản lý chất lượng <strong>ISO 9001:2015 do WCERT cấp năm 2025</strong>: chuẩn hóa quy trình từ tổ chức nhân sự, triển khai nghiệp vụ đến kiểm soát và cải tiến chất lượng dịch vụ.</span></span></li>
+        </ul>
 
         <div class="hero-cta">
           <a class="btn btn-cta" href="tel:0931638768"><svg class="ico-mb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5L16 12l4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4 6.2 2 2 0 0 1 6 4Z"/><path d="M15 4.5a5 5 0 0 1 4 4"/><path d="M14.5 1.8a8 8 0 0 1 6.7 6.7"/></svg> Gọi Mr. Nghĩa 0931 638 768</a>
