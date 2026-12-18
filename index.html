@@ -2129,7 +2129,7 @@ p.prose { margin-top:18px; }
 .hm-hero-bg::after  { background:var(--brand-hm-veil-y); }
 .hm-hero-in { display:grid; grid-template-columns:minmax(0,72fr) minmax(0,28fr);
   gap:clamp(16px,2.5vw,40px); align-items:end; }
-.hm-hero-body { align-self:center; padding-bottom:calc(var(--brand-strip-overlap) + clamp(16px,2vw,28px)); }
+.hm-hero-body { align-self:center; padding-bottom:clamp(28px,3vw,44px); }  /* dải số liệu đã bỏ → không còn chừa khoảng chồng */
 .gg-rating { display:flex; align-items:center; gap:14px; margin-bottom:10px; color:var(--brand-on-dark); }
 .gg-logo svg { display:block; width:40px; height:40px; }
 .gg-label { font-size:var(--brand-fs-base); font-weight:500; white-space:nowrap; }
@@ -2152,7 +2152,7 @@ p.prose { margin-top:18px; }
 .hm-hero .rb-val { color:var(--brand-on-dark); }
 .hm-hero .rb-count, .hm-hero .rb-count a { color:var(--brand-on-dark-muted); }
 .hm-hero h1 { color:var(--brand-on-dark); margin:0 0 14px; letter-spacing:-.015em; }
-.hm-hero .h1-main { display:block; font-size:clamp(30px,3.4vw,46px); font-weight:800; line-height:1.06; }
+.hm-hero .h1-main { display:block; font-size:clamp(28px,2.8vw,38px);  /* user 18/12: nhỏ lại (cũ 46px) */ font-weight:800; line-height:1.06; }
 .hm-hero .h1-sub { display:block; margin-top:8px; font-size:clamp(18px,1.7vw,24px); font-weight:600;
   line-height:1.3; color:var(--brand-on-dark-muted); }
 .hm-hero-text p { font-size:15px; line-height:1.6; color:var(--brand-hm-text-soft); margin:0 0 .6em; }
@@ -2199,23 +2199,61 @@ p.prose { margin-top:18px; }
   .hm-hero-bg::before { background:var(--brand-hm-veil-m); }
   .hm-hero-bg::after { display:none; }
   .hm-hero-people { justify-self:center; max-width:200px; width:100%; margin-left:0;
-    margin-bottom:calc(-1 * var(--brand-strip-overlap) / 3); }
+    margin-bottom:0; }
 }
 @media (prefers-reduced-motion: reduce) { .hm-more svg { transition:none; } }
 
 /* =====================================================================
    MENU 3 CẤP (18/12/2026) — khớp menu live. Desktop: hover / focus-within
-   / nút mũi tên đều mở được. ≤1100px: menu gập (nút ☰), menu con mở bằng
+   / nút mũi tên đều mở được. ≤1140px: menu gập (nút ☰), menu con mở bằng
    nút mũi tên.
    ===================================================================== */
 :root { --brand-menu-shadow: 0 14px 32px rgba(3,34,75,.14); }
 .head-nav .nav-l1 { align-items:center; }
 .head-nav li { position:relative; }
 .head-nav .has-sub { display:flex; align-items:center; }
-.head-nav .nav-l1 { flex-wrap:nowrap; }
+.head-nav .nav-l1 { flex-wrap:nowrap; gap:14px; }   /* 20→14: chữ đậm + nút gọi mới cần thêm ~15px */
+.site-head .head-in { gap:20px; }
 .head-nav .nav-l1 > li { flex:none; }
 .head-nav .nav-l1 > li > a { font-size:var(--brand-fs-sm); white-space:nowrap; }  /* không cho chữ menu gãy dòng */
 .head-tel, .head-logo { flex:none; }
+.head-nav .nav-l1 > li > a { font-weight:700; }   /* menu cấp 1 in đậm (user 18/12) */
+.has-sub > .sub-toggle { color:var(--brand-text); }
+
+/* ---- Nút gọi header ---- */
+.head-tel { position:relative; isolation:isolate; display:inline-flex; align-items:center; gap:10px;
+  min-height:48px; padding:5px 18px 5px 5px; border:0; border-radius:var(--brand-radius-pill);
+  background:var(--brand-cta-hover); color:var(--brand-on-cta); text-decoration:none;
+  box-shadow:0 6px 18px var(--brand-cta-glow);
+  transition:transform .2s ease-out, box-shadow .2s ease-out, background-color .2s ease-out; }
+.head-tel::before { content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit;
+  animation:ht-pulse 2.4s ease-out infinite; }
+.head-tel:hover { background:var(--brand-cta-active); transform:translateY(-2px);
+  box-shadow:0 10px 24px var(--brand-cta-glow); }
+.head-tel:active { transform:translateY(0); }
+.head-tel:focus-visible { outline:3px solid var(--brand-cta-hover); outline-offset:3px; }
+.ht-ico { flex:none; display:grid; place-items:center; width:38px; height:38px; border-radius:50%;
+  background:var(--brand-on-cta); color:var(--brand-cta-hover);
+  animation:ht-ring 2.4s ease-in-out infinite; transform-origin:50% 50%; }
+.ht-txt { display:flex; flex-direction:column; line-height:1.1; white-space:nowrap; }
+.ht-lab { font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; opacity:.92; }
+.ht-num { font-family:var(--brand-heading); font-size:17px; font-weight:800; letter-spacing:.01em; margin-top:2px; }
+@keyframes ht-pulse {
+  0%   { box-shadow:0 0 0 0 var(--brand-cta-glow); }
+  70%  { box-shadow:0 0 0 12px var(--brand-cta-soft-0); }
+  100% { box-shadow:0 0 0 0 var(--brand-cta-soft-0); }
+}
+@keyframes ht-ring {
+  0%, 56%, 100% { transform:rotate(0); }
+  60% { transform:rotate(-16deg); } 64% { transform:rotate(14deg); }
+  68% { transform:rotate(-12deg); } 72% { transform:rotate(10deg); }
+  76% { transform:rotate(-5deg); }  80% { transform:rotate(0); }
+}
+@media (max-width:767px) { .head-tel { display:none; } }  /* mobile đã có thanh Gọi ngay ở đáy; thiếu dòng này nút đè ☰ và tràn ngang */
+@media (prefers-reduced-motion: reduce) {
+  .head-tel::before, .ht-ico { animation:none; }
+  .head-tel, .head-tel:hover { transition:none; transform:none; }
+}
 .sub-toggle { display:inline-grid; place-items:center; min-width:24px; min-height:44px; padding:0;
   background:none; border:0; color:var(--brand-text); cursor:pointer; }
 .sub-toggle svg { transition:transform .2s ease-out; }
@@ -2233,15 +2271,15 @@ p.prose { margin-top:18px; }
 .head-nav .sub .sub-toggle { margin-right:10px; }
 .head-nav .sub .sub-toggle svg { transform:rotate(-90deg); }
 .has-sub.is-open > .sub { display:flex; }
-@media (min-width:1101px) {
+@media (min-width:1141px) {
   .has-sub:hover > .sub, .has-sub:focus-within > .sub { display:flex; }
   .head-nav .nav-l1 > .has-sub.is-open > .sub-toggle svg { transform:rotate(180deg); }
 }
-@media (max-width:1199px) and (min-width:1101px) {
+@media (max-width:1199px) and (min-width:1141px) {
   .head-nav .nav-l1 { gap:10px; }
   .head-nav .nav-l1 > li > a { font-size:var(--brand-fs-xs); }
 }
-@media (max-width:1100px) {
+@media (max-width:1140px) {
   .head-nav { display:none; }
   .nav-toggle { display:inline-flex; align-items:center; justify-content:center; margin-left:auto;
     min-width:48px; min-height:48px; font-size:24px; background:transparent;
@@ -2292,7 +2330,9 @@ p.prose { margin-top:18px; }
         <li><a href="https://baovengayvademtaybacsg.com/lien-he/">Liên hệ</a></li>
       </ul>
     </nav>
-    <a class="head-tel" href="tel:0931638768" aria-label="Gọi hotline 0931 638 768"><svg class="ico-mb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5L16 12l4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4 6.2 2 2 0 0 1 6 4Z"/><path d="M15 4.5a5 5 0 0 1 4 4"/><path d="M14.5 1.8a8 8 0 0 1 6.7 6.7"/></svg> 0931 638 768</a>
+    <!-- Nút gọi header (18/12, user: "đẹp, nổi bật, có hiệu ứng"): nền đỏ đặc + icon
+         chuông rung + sóng lan. Tắt hết chuyển động khi prefers-reduced-motion. -->
+    <a class="head-tel" href="tel:0931638768" aria-label="Gọi hotline 0931 638 768"><span class="ht-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5L16 12l4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4 6.2 2 2 0 0 1 6 4Z"/><path d="M15 4.5a5 5 0 0 1 4 4"/><path d="M14.5 1.8a8 8 0 0 1 6.7 6.7"/></svg></span><span class="ht-txt"><span class="ht-lab">Hotline tư vấn</span><span class="ht-num">0931 638 768</span></span></a>
   </div>
 </header>
 
@@ -2388,51 +2428,8 @@ p.prose { margin-top:18px; }
     </div>
   </section>
 
-  <!-- Trust strip: đổi "Hơn 23 năm" → năm thành lập 2003 (outline: số năm 20/21/23
-       chưa chốt, chỉ dùng năm thành lập). Thay ô 24/24 bằng ô TRỤ SỞ — đây là
-       centerpiece local proof của trang Hóc Môn. -->
-  <div class="trust-strip">
-    <ul>
-      <li>
-        <span class="t-val">Xuân Thới Sơn</span>
-        <span class="t-lab">Trụ sở tại Hóc Môn</span>
-        <span class="tip">
-          <button class="tip-btn" type="button" aria-describedby="tip-ts"
-                  aria-label="Giải thích: trụ sở tại Hóc Môn">i</button>
-          <span class="tip-bubble" role="tooltip" id="tip-ts">Văn phòng điều hành chi nhánh: <strong>52/7 Nguyễn Văn Bứa, Ấp 1, xã Xuân Thới Sơn</strong>, cùng xã với KCN Nhị Xuân.</span>
-        </span>
-      </li>
-      <li>
-        <span class="t-val">ISO 9001:2015</span>
-        <span class="t-lab">Hệ thống quản lý chất lượng</span>
-        <span class="tip">
-          <button class="tip-btn" type="button" aria-describedby="tip-iso"
-                  aria-label="Giải thích: ISO 9001:2015">i</button>
-          <span class="tip-bubble" role="tooltip" id="tip-iso">Hệ thống quản lý chất lượng đạt chuẩn quốc tế. Công ty còn có <strong>SA8000</strong>, <strong>WRAP</strong> và <strong>C-TPAT</strong>.</span>
-        </span>
-      </li>
-      <li>
-        <!-- ⚠ 25 hay 26 tỷ: site đang ghi 2 số (BRAND.md bẫy #1) -->
-        <span class="t-val"><span class="cnt" data-to="25">25</span> tỷ đồng/sự vụ</span>
-        <span class="t-lab">Bảo hiểm trách nhiệm</span>
-        <span class="tip">
-          <button class="tip-btn" type="button" aria-describedby="tip-bh"
-                  aria-label="Giải thích: bảo hiểm trách nhiệm 25 tỷ đồng mỗi sự vụ">i</button>
-          <span class="tip-bubble" role="tooltip" id="tip-bh">Mức bồi thường tối đa cho <strong>mỗi sự vụ</strong> phát sinh tại mục tiêu.</span>
-        </span>
-      </li>
-      <li>
-        <span class="t-val">Từ 2003</span>
-        <span class="t-lab">Năm thành lập</span>
-        <span class="tip">
-          <button class="tip-btn" type="button" aria-describedby="tip-nam"
-                  aria-label="Giải thích: thành lập năm 2003">i</button>
-          <!-- Đúng TB 02/2026/TB-MKT: chỉ "hơn 20 chi nhánh và đơn vị thành viên". -->
-          <span class="tip-bubble" role="tooltip" id="tip-nam">Tổng công ty Bảo vệ Ngày &amp; Đêm thành lập năm <strong>2003</strong>, hiện có <strong>hơn 20 chi nhánh và đơn vị thành viên</strong>.</span>
-        </span>
-      </li>
-    </ul>
-  </div>
+  <!-- Dải 4 thẻ số liệu (trust strip) đã BỎ 18/12 theo yêu cầu user;
+       thay bằng 4 trust badge trong hero. -->
 
   <nav class="toc" aria-label="Nội dung chính">
     <div class="wrap toc-in">
