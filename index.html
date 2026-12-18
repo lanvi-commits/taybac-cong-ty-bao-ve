@@ -2402,6 +2402,21 @@ p.prose { margin-top:18px; }
   .toc-arrow { width:40px; height:40px; }
 }
 @media (prefers-reduced-motion: reduce) { .toc a { transition:none; } }
+
+/* =====================================================================
+   THANG CỠ HEADING (18/12) — user: H1 desktop 36px; heading còn lại thu nhỏ
+   theo skill semantic-html-optimization. Skill KHÔNG cho con số px; áp nguyên
+   tắc của nó: thứ bậc thị giác khớp thứ bậc ngữ nghĩa (H1 100% › H2 80–100%
+   › H3 60–80%), mỗi cấp nhỏ hơn rõ cấp trên, CÙNG CẤP CÙNG CỠ.
+            desktop   mobile(≤767)
+     H1       36        28
+     H2       26        22
+     H3       20        18   (kể cả H3 trong FAQ — trước đó 18 lệch các H3 khác)
+   ===================================================================== */
+:root { --brand-fs-h2: 26px; --brand-fs-h3: 20px; }
+@media (max-width:767px) { :root { --brand-fs-h2: 22px; --brand-fs-h3: 18px; } }
+.hm-hero .h1-main { font-size:clamp(28px, 3vw, 36px); }
+.faq .acc-q .acc-btn { font-size:var(--brand-fs-h3); font-weight:600; line-height:1.35; }
 </style>
 </head>
 <body>
