@@ -2194,7 +2194,10 @@ p.prose { margin-top:18px; }
 .head-nav .nav-l1 { align-items:center; }
 .head-nav li { position:relative; }
 .head-nav .has-sub { display:flex; align-items:center; }
-.head-nav .nav-l1 > li > a { font-size:var(--brand-fs-sm); }
+.head-nav .nav-l1 { flex-wrap:nowrap; }
+.head-nav .nav-l1 > li { flex:none; }
+.head-nav .nav-l1 > li > a { font-size:var(--brand-fs-sm); white-space:nowrap; }  /* không cho chữ menu gãy dòng */
+.head-tel, .head-logo { flex:none; }
 .sub-toggle { display:inline-grid; place-items:center; min-width:24px; min-height:44px; padding:0;
   background:none; border:0; color:var(--brand-text); cursor:pointer; }
 .sub-toggle svg { transition:transform .2s ease-out; }
@@ -2324,7 +2327,7 @@ p.prose { margin-top:18px; }
           <span class="gg-label">Đánh giá Google</span>
           <span class="gg-vach" aria-hidden="true"></span>
           <div class="gg-score">
-            <p class="gg-line">Điểm <strong>5,0/5</strong> <a href="https://www.google.com/maps?cid=4555281121187319784">(5 lượt đánh giá)</a></p>
+            <p class="gg-line">Điểm <strong>5,0/5</strong> <a href="https://www.google.com/maps?cid=4555281121187319784" rel="nofollow">(5 lượt đánh giá)</a></p>
             <span class="gg-stars" role="img" aria-label="5 trên 5 sao">★★★★★</span>
           </div>
         </div>
