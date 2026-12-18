@@ -2418,6 +2418,12 @@ p.prose { margin-top:18px; }
 @media (max-width:767px) { :root { --brand-fs-h2: 22px; --brand-fs-h3: 18px; } }
 .hm-hero .h1-main { font-size:clamp(28px, 3vw, 36px); }
 .faq .acc-q .acc-btn { font-size:var(--brand-fs-h3); font-weight:600; line-height:1.35; }
+
+/* Cuộn: chỉ thanh mục lục dính (top:0), header trôi theo trang.
+   Anchor + mục active chỉ còn trừ chiều cao thanh mục lục (65px). */
+.site-head { position:relative; }
+.toc { top:0; }
+html { scroll-padding-top: 80px; }
 </style>
 </head>
 <body>
@@ -3368,7 +3374,7 @@ p.prose { margin-top:18px; }
       });
     // rootMargin trên phải bằng tổng HAI thanh dính (73 + 55 = 128px),
     // nếu không mục sẽ đổi active sớm hơn lúc tiêu đề thật lộ ra.
-    }, { rootMargin: '-128px 0px -70% 0px', threshold: 0 });
+    }, { rootMargin: '-65px 0px -70% 0px', threshold: 0 });
     targets.forEach(function (t) { obs.observe(t); });
   }
 
