@@ -2547,9 +2547,12 @@ p.prose { margin-top:18px; }
 .hotline-pill { zoom:.85; padding-block:11px; } /* user 18/12: cao lên 1 xíu (gốc 7px) */
 /* mobile nút gốc cao 46px → chỉ co .96 để giữ vùng chạm ≥44px */
 @media (max-width:767px) { .hotline-pill { zoom:.96; } }
-/* nút Xem trên Google Maps = đúng khổ nút gọi hotline-pill (user 18/12): desktop 298×55, mobile 252×52 */
-.area-map .am-btn { display:flex; justify-content:center; width:298px; max-width:100%; min-height:55px; margin-inline:auto; padding-block:0; border-radius:999px; }
-@media (max-width:767px) { .area-map .am-btn { width:252px; min-height:52px; } }
+/* nút Xem trên Google Maps GIỮ kiểu cũ (rộng hết cột, bo nhẹ) — user 18/12 chỉ muốn cân với nút hotline:
+   cao bằng nút hotline (55 / 52 mobile) + đáy 2 nút thẳng hàng khi 2 cột (figure kéo cao bằng cột chữ, nút đẩy xuống đáy) */
+.kv-block { align-items:stretch; }
+.kv-block .area-map { display:flex; flex-direction:column; }
+.area-map .am-btn { margin-top:auto; min-height:55px; padding-block:0; }
+@media (max-width:767px) { .area-map .am-btn { min-height:52px; } }
 
 /* =====================================================================
    MỤC LỤC v2 (18/12) — bố cục theo mẫu user, màu theo tông hero #326C97.
