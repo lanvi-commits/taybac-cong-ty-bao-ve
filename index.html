@@ -2249,21 +2249,22 @@ p.prose { margin-top:18px; }
    Gradient một tông #027BAF (trắng xanh → --brand-accent-pale), không thêm màu mới.
    Đảo toàn bộ màu chữ trong hero sang tông tối. */
 :root { --brand-hm-hero-light: linear-gradient(120deg, #F2F8FB 0%, #E4F0F6 45%, #D1E7F1 100%); }
-.hm-hero { color:var(--brand-navy); }
+.hm-hero { color:var(--brand-text); }  /* hệ 2 màu: chữ #252525, nhận diện #027BAF, hành động #FF0000 — navy chỉ là màu khiên logo */
 .hm-hero-main { background:var(--brand-hm-hero-light); }
-.hm-hero h1 { color:var(--brand-navy); }
+.hm-hero h1 { color:var(--brand-accent); }  /* = màu H1 site thật (#027BAF); 36px là chữ lớn → ngưỡng 3:1 */
 .hm-hero-text p { color:var(--brand-text); }
-.hm-hero-text strong { color:var(--brand-navy); }
-.gg-rating, .gg-line { color:var(--brand-navy); }
+.hm-hero-text strong { color:var(--brand-text); }
+.gg-rating, .gg-line { color:var(--brand-text); }
 .gg-line a { text-decoration-color:var(--brand-accent) !important; }
 .gg-vach { background:var(--brand-accent-line); }
 .hm-more { color:var(--brand-accent-hover); }
-.hm-badges li { color:var(--brand-navy); }
+.hm-badges li { color:var(--brand-text); }
 .hb-ico { background:var(--brand-accent); color:var(--brand-on-accent); }
 .hm-badges .tip-btn { color:var(--brand-muted); border-color:var(--brand-accent-line); }
 .hm-badges .tip-btn:hover, .hm-badges .tip-btn:focus-visible { color:var(--brand-accent); border-color:var(--brand-accent); }
-.hm-hero .btn-line.btn-zalo { background:var(--brand-accent); color:var(--brand-on-accent); border-color:var(--brand-accent); }
-.hm-hero .btn-line.btn-zalo:hover { background:var(--brand-accent-hover); border-color:var(--brand-accent-hover); }
+/* Zalo = nút PHỤ của brand: viền #027BAF, không nền đặc (đỏ là hành động chính) */
+.hm-hero .btn-line.btn-zalo { background:var(--brand-bg); color:var(--brand-accent); border:2px solid var(--brand-accent); }
+.hm-hero .btn-line.btn-zalo:hover { background:var(--brand-accent-pale); color:var(--brand-accent-hover); border-color:var(--brand-accent-hover); }
 .hm-hero .cf { background:var(--brand-cta-soft); color:var(--brand-cta-active); }
 /* Khối đánh giá gọn lại (user 18/12: "hơi to, nhất là chữ G") */
 .gg-rating { gap:10px; margin-bottom:8px; }
