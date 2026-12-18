@@ -2380,6 +2380,11 @@ p.prose { margin-top:18px; }
 .loc-dist { flex:none; font-family:var(--brand-heading); font-size:15px; font-weight:700; color:var(--brand-muted); white-space:nowrap; }
 .loc-panel { padding:0 0 16px 20px; }
 .loc-panel p { margin:0; }
+.kv-cta { margin-top:22px; text-align:left; align-items:flex-start; }
+.kv-cta .hotline-pill { background:var(--brand-cta-hover); color:var(--brand-on-cta); box-shadow:0 6px 18px var(--brand-cta-glow); }
+.kv-cta .hotline-pill:hover, .kv-cta .hotline-pill:focus-visible, .kv-cta .hotline-pill:active { background:var(--brand-cta-active); box-shadow:0 10px 24px var(--brand-cta-glow); }
+.kv-cta .hl-label, .kv-cta .hl-num { color:var(--brand-on-cta); }
+.kv-cta .hl-icon { background:var(--brand-on-cta); color:var(--brand-cta-hover); }
 .am-pin .am-dot { transition:transform .2s ease-out, background-color .2s ease-out; }
 .am-pin.is-active:not(.am-hq) .am-dot { transform:scale(1.35); background:var(--brand-accent); border-color:var(--brand-bg); }
 .am-pin.is-active .am-lbl { color:var(--brand-accent-hover); font-weight:700; }
@@ -2797,6 +2802,18 @@ html { scroll-padding-top: 80px; }
             <li class="loc-row" data-k="cho"><button class="loc-btn" type="button" id="locb-2" aria-expanded="false" aria-controls="locp-2"><span class="loc-name">Chợ đầu mối nông sản thực phẩm Hóc Môn</span><span class="loc-dist">khoảng 4 km</span></button><div class="loc-panel" id="locp-2" role="region" aria-labelledby="locb-2" hidden><p>Cách trụ sở khoảng 4 km đường bộ.</p></div></li>
             <li class="loc-row" data-k="ans"><button class="loc-btn" type="button" id="locb-3" aria-expanded="false" aria-controls="locp-3"><span class="loc-name">Ngã tư An Sương – Quốc lộ 22</span><span class="loc-dist">khoảng 6 km</span></button><div class="loc-panel" id="locp-3" role="region" aria-labelledby="locb-3" hidden><p>Cách trụ sở khoảng 6 km đường bộ.</p></div></li>
           </ul>
+          <div class="hotline-cta kv-cta">
+        <a class="hotline-pill" href="tel:0931638768">
+          <span class="hl-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5L16 12l4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4 6.2 2 2 0 0 1 6 4Z"/><path d="M15 4.5a5 5 0 0 1 4 4"/><path d="M14.5 1.8a8 8 0 0 1 6.7 6.7"/></svg>
+          </span>
+          <span class="hl-vach" aria-hidden="true"></span>
+          <span class="hl-label">Hot<br>line</span>
+          <span class="hl-vach" aria-hidden="true"></span>
+          <span class="hl-num">0931 638 768</span>
+        </a>
+        <p class="hotline-sub">Gọi để nhận tư vấn – báo giá <b>miễn phí</b></p>
+      </div>
         </div>
         <figure class="area-map">
           <div class="am-wrap">
