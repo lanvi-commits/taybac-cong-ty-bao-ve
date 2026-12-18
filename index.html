@@ -2780,6 +2780,14 @@ main .sec-head, main .compact .sec-head { margin-bottom:18px; } main #bang-gia .
   #danh-ba tbody td:nth-child(3), #danh-ba tbody td:nth-child(4) { white-space:nowrap; }
 }
 
+/* Tiêu chí: lưới 2 cột + tick xanh (user 18/12) */
+#tieu-chi .crit-list { max-width:none; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px 14px; }
+#tieu-chi .crit-list > li { padding:14px 16px 14px 48px; line-height:1.55; }
+#tieu-chi .crit-list > li::before { content:""; left:14px; top:15px; width:22px; height:22px;
+  background:var(--brand-hm-check) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 13px no-repeat; }
+#tieu-chi .crit-list strong { display:block; margin-bottom:2px; }
+@media (max-width:767px) { #tieu-chi .crit-list { grid-template-columns:1fr; } }
+
 /* 6 dịch vụ: cặp ảnh đổi theo mục đang mở (user 18/12) */
 .mt-media .mt-pair { position:absolute; inset:0; animation:vsHien 260ms var(--brand-ease); }
 .mt-media .mt-pair[hidden] { display:none; }
