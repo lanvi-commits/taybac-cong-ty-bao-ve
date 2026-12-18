@@ -2403,6 +2403,16 @@ p.prose { margin-top:18px; }
 #bang-gia .tbl-scroll { background:var(--brand-bg); }
 .qt-7 > li strong { font-size:15px; }
 
+/* Link khu vực khác (user 18/12) */
+.kvk-title { margin:0 0 14px; font-size:17px; color:var(--brand-text); }
+.kvk-grid { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  border-top:1px solid var(--brand-border); border-left:1px solid var(--brand-border); background:var(--brand-bg); }
+.kvk-grid li { border-right:1px solid var(--brand-border); border-bottom:1px solid var(--brand-border); }
+.kvk-grid a { display:block; padding:12px 16px; color:var(--brand-accent-hover); text-decoration:none; }
+.kvk-grid a:hover, .kvk-grid a:focus-visible { text-decoration:underline; text-underline-offset:3px; background:var(--brand-accent-soft); }
+@media (max-width:767px) { .kvk-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .kvk-grid a { padding:10px 12px; font-size:15px; } }
+@media (max-width:420px) { .kvk-grid { grid-template-columns:1fr; } }
+
 /* =====================================================================
    MENU 3 CẤP (18/12/2026) — khớp menu live. Desktop: hover / focus-within
    / nút mũi tên đều mở được. ≤1140px: menu gập (nút ☰), menu con mở bằng
@@ -3055,6 +3065,36 @@ html { scroll-padding-top: 80px; }
         </table>
       </div>
       <p class="prose">Trước khi làm việc với bất kỳ đơn vị nào, Quý khách hàng nên gọi xác minh và tra mã số thuế để chắc thông tin còn đúng.</p>
+    </div>
+  </section>
+  <section id="khu-vuc-khac" class="band" aria-labelledby="t-khu-vuc-khac">
+    <div class="wrap">
+      <p class="kvk-title" id="t-khu-vuc-khac"><strong>Xem thêm các khu vực triển khai dịch vụ bảo vệ Ngày &amp; Đêm khác tại TP.HCM:</strong></p>
+      <nav aria-labelledby="t-khu-vuc-khac">
+        <ul class="kvk-grid">
+          <li><a href="https://baovengayvademtaybacsg.com/blog/cong-ty-bao-ve-tai-quan-1/">Công ty bảo vệ Quận 1</a></li>
+          <li><a href="https://baovengayvademtaybacsg.com/blog/cong-ty-bao-ve-tai-quan-4/">Công ty bảo vệ Quận 4</a></li>
+          <li><a href="https://baovengayvademtaybacsg.com/blog/cong-ty-bao-ve-quan-2/">Công ty bảo vệ Quận 2</a></li>
+          <li><a href="https://baovengayvademtaybacsg.com/blog/cong-ty-bao-ve-tai-quan-3/">Công ty bảo vệ Quận 3</a></li>
+          <li><a href="https://baovengayvademtaybacsg.com/blog/cong-ty-bao-ve-quan-5/">Công ty bảo vệ Quận 5</a></li>
+          <li><a href="https://baovengayvademtaybacsg.com/blog/cong-ty-dich-vu-bao-ve-tphcm/#uy_tin">Công ty bảo vệ TPHCM</a></li>
+          <li><a href="https://baovengayvademtaybacsg.com/blog/cong-ty-bao-ve-o-quan-6/">Công ty bảo vệ Quận 6</a></li>
+          <li><a href="https://baovengayvademtaybacsg.com/blog/cong-ty-bao-ve-tai-quan-7/">Công ty bảo vệ Quận 7</a></li>
+          <li><a href="https://baovengayvademtaybacsg.com/blog/cong-ty-bao-ve-quan-8/">Công ty bảo vệ Quận 8</a></li>
+          <li><a href="https://baovengayvademtaybacsg.com/blog/cong-ty-bao-ve-quan-9/">Công ty bảo vệ Quận 9</a></li>
+          <li><a href="https://baovengayvademtaybacsg.com/blog/cong-ty-bao-ve-quan-10/">Công ty bảo vệ Quận 10</a></li>
+          <li><a href="https://baovengayvademtaybacsg.com/blog/cong-ty-bao-ve-tai-quan-11/">Công ty bảo vệ Quận 11</a></li>
+          <li><a href="https://baovengayvademtaybacsg.com/blog/cong-ty-bao-ve-cu-chi/">Công ty bảo vệ Củ Chi</a></li>
+          <li><a href="https://baovengayvademtaybacsg.com/blog/cong-ty-bao-ve-quan-12/">Công ty bảo vệ Quận 12</a></li>
+          <li><a href="https://baovengayvademtaybacsg.com/blog/cong-ty-bao-ve-thu-duc/">Công ty bảo vệ Thủ Đức</a></li>
+          <li><a href="https://baovengayvademtaybacsg.com/blog/cong-ty-bao-ve-quan-phu-nhuan/">Công ty bảo vệ Phú Nhuận</a></li>
+          <li><a href="https://baovengayvademtaybacsg.com/blog/cong-ty-bao-ve-quan-binh-tan/">Công ty bảo vệ Bình Tân</a></li>
+          <li><a href="https://baovengayvademtaybacsg.com/blog/cong-ty-bao-ve-quan-binh-thanh/">Công ty bảo vệ Bình Thạnh</a></li>
+          <li><a href="https://baovengayvademtaybacsg.com/blog/cong-ty-bao-ve-tan-phu/">Công ty bảo vệ Tân Phú</a></li>
+          <li><a href="https://baovengayvademtaybacsg.com/blog/cong-ty-bao-ve-binh-chanh/">Công ty bảo vệ Bình Chánh</a></li>
+          <li><a href="https://baovengayvademtaybacsg.com/blog/cong-ty-bao-ve-quan-tan-binh/">Công ty bảo vệ Tân Bình</a></li>
+        </ul>
+      </nav>
     </div>
   </section>
 
