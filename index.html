@@ -2388,12 +2388,20 @@ p.prose { margin-top:18px; }
 /* Lý do thuê (user 18/12) — ảnh trái đổi theo mục, accordion phải */
 .ly-grid { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:clamp(20px,3vw,44px); align-items:stretch; }
 .ly-grid .acc { list-style:none; margin:0; padding:0; }
-.ly-grid .acc-item.is-open .acc-q, .ly-grid .acc-btn:hover { background:var(--brand-bg); }
 .ly-grid .acc-panel p { margin:0; }
 .why-media .ly-photo { padding:0; border:0; background:none; overflow:hidden; border-radius:var(--brand-radius-lg); }
 .why-media .ly-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
 #h2-ly-do { text-wrap:balance; }
 @media (max-width:900px) { .ly-grid { grid-template-columns:1fr; } .why-media .ly-photo { position:relative; aspect-ratio:16/10; } }
+
+/* Bảng giá + quy trình 7 bước (user 18/12) */
+.gia-block { margin-top:28px; }
+.gia-block h3 { color:var(--brand-accent); margin:0 0 8px; }
+.gia-block > p { margin:0 0 14px; }
+.gia-block td.gia { font-weight:700; white-space:nowrap; color:var(--brand-text); }
+.gia-note { margin:10px 0 0; font-size:var(--brand-fs-xs); color:var(--brand-muted); }
+#bang-gia .tbl-scroll { background:var(--brand-bg); }
+.qt-7 > li strong { font-size:15px; }
 
 /* =====================================================================
    MENU 3 CẤP (18/12/2026) — khớp menu live. Desktop: hover / focus-within
@@ -2699,15 +2707,12 @@ html { scroll-padding-top: 80px; }
       <button class="toc-arrow" type="button" data-dir="-1" aria-label="Cuộn mục lục sang trái"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 6-6 6 6 6"/></svg></button>
       <ol>
         <li><a href="#tru-so" data-label="Giới thiệu">Giới thiệu</a></li>
-        <li><a href="#ly-do" data-label="Lý do chọn">Lý do chọn</a></li>
-        <li><a href="#dich-vu" data-label="Dịch vụ">Dịch vụ</a></li>
-        <li><a href="#khu-cong-nghiep" data-label="Bảo vệ KCN">Bảo vệ KCN</a></li>
         <li><a href="#bang-gia" data-label="Bảng giá">Bảng giá</a></li>
+        <li><a href="#ly-do" data-label="Lý do chọn">Lý do chọn</a></li>
         <li><a href="#quy-trinh" data-label="Quy trình">Quy trình</a></li>
         <li><a href="#khach-hang" data-label="Khách hàng">Khách hàng</a></li>
         <li><a href="#tieu-chi" data-label="Tiêu chí chọn">Tiêu chí chọn</a></li>
         <li><a href="#danh-ba" data-label="Danh bạ">Danh bạ</a></li>
-        <li><a href="#hoi-dap" data-label="Hỏi đáp">Hỏi đáp</a></li>
       </ol>
       <button class="toc-arrow" type="button" data-dir="1" aria-label="Cuộn mục lục sang phải"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button>
     </div>
@@ -2792,7 +2797,85 @@ html { scroll-padding-top: 80px; }
   <!-- ===============================================================
        H2 2 — Đặc thù an ninh · bảng rủi ro × biện pháp (format gain chính)
        =============================================================== -->
-  <section id="ly-do" class="band" aria-labelledby="h2-ly-do">
+  <section id="bang-gia" class="band" aria-labelledby="h2-bang-gia">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="h2-bang-gia">Bảng giá dịch vụ bảo vệ tại Hóc Môn</h2>
+        <div class="accent-line" aria-hidden="true"></div>
+        <p>Giá thuê dịch vụ bảo vệ tại Hóc Môn tính theo vị trí trực mỗi tháng, dao động từ <strong>16.000.000 đến 39.000.000 đồng cho 1 vị trí 24/24</strong> tuỳ số người, ca trực và tính chất mục tiêu.</p>
+      </div>
+      <!-- 2 bảng theo bài https://baovengayvademtaybacsg.com/gia-dich-vu-bao-ve/ (user 18/12) -->
+      <div class="gia-block">
+        <h3 id="h3-gia-thang">Báo giá dịch vụ bảo vệ theo tháng</h3>
+        <p>Dao động từ <strong>16.000.000 – 39.000.000 đ/tháng</strong> cho 1 vị trí, tùy loại hình mục tiêu bảo vệ:</p>
+        <div class="tbl-scroll">
+          <table>
+            <caption>Đơn giá tham khảo theo loại hình bảo vệ (đ/tháng)</caption>
+            <thead><tr><th scope="col">Dịch vụ</th><th scope="col">Mô tả</th><th scope="col">Đơn giá (đ/tháng)</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Bảo vệ khu công nghiệp</th><td>Kiểm soát cổng chính, tuần tra vành đai, điều phối xe container và xử lý các sự cố an ninh quy mô lớn.</td><td class="gia">17.000.000 – 39.000.000</td></tr>
+            <tr><th scope="row">Bảo vệ kho xưởng, nhà xưởng</th><td>Giám sát xuất nhập hàng hóa, kiểm tra niêm phong, tuần tra chống thất thoát và phòng chống cháy nổ 24/24.</td><td class="gia">17.000.000 – 39.000.000</td></tr>
+            <tr><th scope="row">Bảo vệ tòa nhà</th><td>Nhân viên túc trực 24 giờ, giám sát camera, kiểm soát thang máy, tuần tra các tầng lầu và an ninh vòng ngoài.</td><td class="gia">16.000.000 – 39.000.000</td></tr>
+            <tr><th scope="row">Bảo vệ văn phòng công ty</th><td>Kiểm soát ra vào (Access Control), duy trì an ninh sảnh, hướng dẫn khách hàng và cán bộ nhân viên.</td><td class="gia">16.000.000 – 20.000.000</td></tr>
+            <tr><th scope="row">Bảo vệ chung cư</th><td>Kiểm soát sảnh, tuần tra an ninh, PCCC, xử lý sự cố kỹ thuật và hỗ trợ cư dân 24/7.</td><td class="gia">16.000.000 – 39.000.000</td></tr>
+            <tr><th scope="row">Bảo vệ bãi giữ xe</th><td>Nhân viên bảo vệ túc trực 24 giờ, kiểm soát vé, sắp xếp xe, đảm bảo tài sản phương tiện.</td><td class="gia">16.000.000 – 20.000.000</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="gia-block">
+        <h3 id="h3-gia-gio">Báo giá dịch vụ bảo vệ theo giờ</h3>
+        <p>Dao động từ <strong>23.000 – 55.000 đ/giờ</strong>, với nhiều khung giờ phục vụ (8h, 12h, 14h, 16h…) để tối ưu chi phí:</p>
+        <div class="tbl-scroll">
+          <table>
+            <caption>Đơn giá tham khảo theo ca trực (đ/tháng)</caption>
+            <thead><tr><th scope="col">STT</th><th scope="col">Giá dịch vụ</th><th scope="col">Đơn giá tham khảo (đ/tháng)</th></tr></thead>
+            <tbody>
+            <tr><td>1</td><th scope="row">Giá bảo vệ ca 8 giờ</th><td class="gia">8.000.000 – 12.000.000</td></tr>
+            <tr><td>2</td><th scope="row">Giá bảo vệ ca 10 giờ</th><td class="gia">10.000.000 – 14.000.000</td></tr>
+            <tr><td>3</td><th scope="row">Giá bảo vệ ca 12 giờ</th><td class="gia">12.000.000 – 16.000.000</td></tr>
+            <tr><td>4</td><th scope="row">Giá bảo vệ ca 14 giờ</th><td class="gia">14.000.000 – 18.000.000</td></tr>
+            <tr><td>5</td><th scope="row">Giá bảo vệ ca 16 giờ</th><td class="gia">16.000.000 – 20.000.000</td></tr>
+            <tr><td>6</td><th scope="row">Giá bảo vệ ca 24 giờ</th><td class="gia">16.000.000 – 39.000.000</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="gia-note"><em>*Các mức giá trên chỉ mang tính tham khảo; giá thực tế tùy loại hình, yêu cầu bảo vệ cụ thể và kết quả khảo sát.</em></p>
+      </div>
+      <div class="split split--even">
+        <div>
+          <p><strong>Giá đã gồm</strong> <span class="cf">[confirm theo chính sách chi nhánh]</span>:</p>
+          <ul class="check-list check-list--1">
+            <li>Đồng phục và công cụ hỗ trợ cho nhân viên.</li>
+            <li>BHXH cho nhân viên theo quy định.</li>
+            <li>Trực các ngày lễ, Tết theo hợp đồng.</li>
+          </ul>
+        </div>
+        <div>
+          <p><strong>Ba yếu tố làm giá thay đổi:</strong></p>
+          <ul class="factor-list factor-list--tight">
+            <li>Số vị trí trực cần bố trí.</li>
+            <li>Ca đêm và ngày lễ, Tết.</li>
+            <li>Thiết bị đi kèm (bộ đàm, camera, máy rà kim loại).</li>
+          </ul>
+        </div>
+      </div>
+      <p class="prose mt">Xem đầy đủ <a href="https://baovengayvademtaybacsg.com/gia-dich-vu-bao-ve/">bảng giá dịch vụ bảo vệ</a>, hoặc gọi hotline để nhận báo giá chính xác sau khi khảo sát.</p>
+      <div class="hotline-cta">
+        <a class="hotline-pill" href="tel:0931638768">
+          <span class="hl-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5L16 12l4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4 6.2 2 2 0 0 1 6 4Z"/><path d="M15 4.5a5 5 0 0 1 4 4"/><path d="M14.5 1.8a8 8 0 0 1 6.7 6.7"/></svg>
+          </span>
+          <span class="hl-vach" aria-hidden="true"></span>
+          <span class="hl-label">Hot<br>line</span>
+          <span class="hl-vach" aria-hidden="true"></span>
+          <span class="hl-num">0931 638 768</span>
+        </a>
+        <p class="hotline-sub">Gọi để nhận tư vấn – báo giá <b>miễn phí</b></p>
+      </div>
+    </div>
+  </section>
+  <section id="ly-do" aria-labelledby="h2-ly-do">
     <div class="wrap">
       <div class="sec-head">
         <h2 id="h2-ly-do">Tại sao nên thuê dịch vụ bảo vệ Hóc Môn tại Bảo vệ Ngày &amp; Đêm – CN Tây Bắc Sài Gòn</h2>
@@ -2847,133 +2930,6 @@ html { scroll-padding-top: 80px; }
       </div>
     </div>
   </section>
-
-  <!-- ===============================================================
-       H2 3 — Dịch vụ theo loại mục tiêu · bảng 6 dòng, anchor = tên trang đích
-       =============================================================== -->
-  <section id="dich-vu" aria-labelledby="h2-dich-vu">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 id="h2-dich-vu">Dịch vụ bảo vệ tại Hóc Môn theo từng loại mục tiêu</h2>
-        <div class="accent-line" aria-hidden="true"></div>
-        <p>Dịch vụ bảo vệ của Ngày &amp; Đêm tại Hóc Môn gồm 6 loại hình: khu công nghiệp, kho xưởng, bãi giữ xe, văn phòng công ty, toà nhà và chung cư.</p>
-      </div>
-      <div class="tbl-scroll">
-        <table>
-          <caption>6 loại hình dịch vụ bảo vệ và cơ sở phù hợp tại Hóc Môn</caption>
-          <thead>
-            <tr><th scope="col">Dịch vụ</th><th scope="col">Phù hợp với cơ sở nào ở Hóc Môn</th><th scope="col">Nhiệm vụ chính</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-khu-cong-nghiep/">Dịch vụ bảo vệ khu công nghiệp</a></th><td>Nhà máy trong KCN Nhị Xuân và các cụm sản xuất</td><td>Kiểm soát cổng, đổi ca, xe hàng xuất nhập</td></tr>
-            <tr><th scope="row"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-kho-xuong/">Dịch vụ bảo vệ kho xưởng</a></th><td>Kho hàng, xưởng dọc Quốc lộ 22, Nguyễn Văn Bứa</td><td>Kiểm đếm hàng, tuần tra hàng rào ban đêm</td></tr>
-            <tr><th scope="row"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-giu-xe/">Dịch vụ bảo vệ bãi giữ xe</a></th><td>Bãi xe chợ, nhà xưởng, khu dân cư đông người</td><td>Trông giữ, phát vé, chống mất cắp xe</td></tr>
-            <tr><th scope="row"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-van-phong-cong-ty/">Dịch vụ bảo vệ văn phòng công ty</a></th><td>Văn phòng doanh nghiệp, showroom</td><td>Lễ tân an ninh, kiểm soát khách ra vào</td></tr>
-            <tr><th scope="row"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-toa-nha/">Dịch vụ bảo vệ toà nhà</a></th><td>Toà nhà văn phòng, trung tâm thương mại</td><td>Trực sảnh, giám sát camera, phòng cháy</td></tr>
-            <tr><th scope="row"><a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-chung-cu/">Dịch vụ bảo vệ chung cư</a></th><td>Chung cư, khu dân cư ở Bà Điểm, Đông Thạnh</td><td>Quản lý cư dân, khách và bãi xe</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="prose">Ngoài hợp đồng dài hạn, chi nhánh nhận <a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-ngay-tet/">bảo vệ ngày Tết</a> cho nhà xưởng, cửa hàng và văn phòng nghỉ lễ.</p>
-    </div>
-  </section>
-
-  <!-- ===============================================================
-       H2 4 — KCN ở Hóc Môn · QDH: ngắn, link-out sang landing Nhị Xuân
-       KHÔNG viết quy trình KCN chi tiết (ăn key 390 vol của landing Nhị Xuân).
-       =============================================================== -->
-  <section id="khu-cong-nghiep" class="band" aria-labelledby="h2-kcn">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 id="h2-kcn">Dịch vụ bảo vệ khu công nghiệp ở Hóc Môn</h2>
-        <div class="accent-line" aria-hidden="true"></div>
-      </div>
-      <div class="split">
-        <div>
-          <p>Dịch vụ bảo vệ khu công nghiệp ở Hóc Môn của Ngày &amp; Đêm tập trung tại KCN Nhị Xuân <span class="cf">[confirm "khu" hay "cụm"]</span>, nằm cùng xã Xuân Thới Sơn với trụ sở chi nhánh. Nhân viên bảo vệ tại đây đảm nhận 4 nhiệm vụ đặc thù:</p>
-          <ul class="factor-list">
-            <li>Kiểm soát cổng chính và cổng phụ của nhà máy.</li>
-            <li>Quản lý công nhân đổi ca, nhà thầu và khách.</li>
-            <li>Kiểm soát xe hàng xuất nhập, đối chiếu chứng từ.</li>
-            <li>Tuần tra hàng rào và kho nguyên liệu.</li>
-          </ul>
-          <p class="mt">Các khu công nghiệp lân cận cùng hướng ứng cứu như Tân Thới Hiệp (Quận 12 cũ) và Đức Hòa (Long An) có trang riêng. Phương án chi tiết cho nhà máy tại Nhị Xuân xem ở trang <a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-khu-cong-nghiep/kcn-nhi-xuan/">dịch vụ bảo vệ khu công nghiệp Nhị Xuân</a>; các khu khác xem tại trang <a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-khu-cong-nghiep/">bảo vệ khu công nghiệp</a>.</p>
-        </div>
-        <div class="rel-card hm-card">
-          <a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-khu-cong-nghiep/kcn-nhi-xuan/">
-            <img src="https://baovengayvademtaybacsg.com/wp-content/uploads/2024/10/dich-vu-bao-ve-khu-cong-nghiep-nhi-xuan.jpg" alt="" loading="lazy" width="800" height="500">
-            <span class="rc-body">
-              <span class="rc-title">Bảo vệ KCN Nhị Xuân</span>
-              <span class="rc-desc">Kiểm soát cổng, tuần tra và giám sát nhà máy trong KCN Nhị Xuân.</span>
-            </span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===============================================================
-       H2 5 — Giá · số lấy từ /gia-dich-vu-bao-ve/ (đã dùng ở mockup KCN 04/09)
-       ⚠ Đơn vị "vị trí 24/24" là 1 hay 2 người CHƯA CHỐT — nợ audit báo giá.
-         Dải 24/24 (16–39 tr) thấp hơn 2 × ca 12h (24–32 tr) → mâu thuẫn, phải hỏi.
-       =============================================================== -->
-  <section id="bang-gia" aria-labelledby="h2-bang-gia">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 id="h2-bang-gia">Giá thuê dịch vụ bảo vệ tại Hóc Môn</h2>
-        <div class="accent-line" aria-hidden="true"></div>
-        <p>Giá thuê dịch vụ bảo vệ tại Hóc Môn tính theo vị trí trực mỗi tháng, dao động từ <strong>16.000.000 đến 39.000.000 đồng cho 1 vị trí 24/24</strong> tuỳ số người, ca trực và tính chất mục tiêu.</p>
-      </div>
-      <div class="tbl-scroll">
-        <table>
-          <caption>Đơn giá tham khảo theo bảng giá chung của công ty <span class="cf">[confirm đơn vị: vị trí 24/24 là 1 hay 2 người]</span></caption>
-          <thead>
-            <tr><th scope="col">Hình thức</th><th scope="col">Bố trí</th><th scope="col">Giá tham khảo</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">Vị trí 12 giờ/ngày</th><td>1 nhân viên, ca ngày hoặc ca đêm</td><td>12.000.000 – 16.000.000 đ/tháng</td></tr>
-            <tr><th scope="row">Vị trí 24/24</th><td>2 nhân viên chia 2 ca 12 giờ <span class="cf">[confirm]</span></td><td>16.000.000 – 39.000.000 đ/tháng</td></tr>
-            <tr><th scope="row">Theo giờ, ngắn hạn</th><td>Trực Tết, sự kiện, bổ sung tạm thời</td><td>23.000 – 55.000 đ/giờ</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="split split--even">
-        <div>
-          <p><strong>Giá đã gồm</strong> <span class="cf">[confirm theo chính sách chi nhánh]</span>:</p>
-          <ul class="check-list check-list--1">
-            <li>Đồng phục và công cụ hỗ trợ cho nhân viên.</li>
-            <li>BHXH cho nhân viên theo quy định.</li>
-            <li>Trực các ngày lễ, Tết theo hợp đồng.</li>
-          </ul>
-        </div>
-        <div>
-          <p><strong>Ba yếu tố làm giá thay đổi:</strong></p>
-          <ul class="factor-list factor-list--tight">
-            <li>Số vị trí trực cần bố trí.</li>
-            <li>Ca đêm và ngày lễ, Tết.</li>
-            <li>Thiết bị đi kèm (bộ đàm, camera, máy rà kim loại).</li>
-          </ul>
-        </div>
-      </div>
-      <p class="prose mt">Xem đầy đủ <a href="https://baovengayvademtaybacsg.com/gia-dich-vu-bao-ve/">bảng giá dịch vụ bảo vệ</a>, hoặc gọi hotline để nhận báo giá chính xác sau khi khảo sát.</p>
-      <div class="hotline-cta">
-        <a class="hotline-pill" href="tel:0931638768">
-          <span class="hl-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5L16 12l4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4 6.2 2 2 0 0 1 6 4Z"/><path d="M15 4.5a5 5 0 0 1 4 4"/><path d="M14.5 1.8a8 8 0 0 1 6.7 6.7"/></svg>
-          </span>
-          <span class="hl-vach" aria-hidden="true"></span>
-          <span class="hl-label">Hot<br>line</span>
-          <span class="hl-vach" aria-hidden="true"></span>
-          <span class="hl-num">0931 638 768</span>
-        </a>
-        <p class="hotline-sub">Gọi để nhận tư vấn – báo giá <b>miễn phí</b></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===============================================================
-       H2 6 — Quy trình 5 bước (danh sách tăng tiến, không xáo thứ tự)
-       =============================================================== -->
   <section id="quy-trinh" class="band compact" aria-labelledby="h2-quy-trinh">
     <div class="wrap">
       <div class="sec-head">
@@ -2981,18 +2937,39 @@ html { scroll-padding-top: 80px; }
         <div class="accent-line" aria-hidden="true"></div>
         <p>Quy trình triển khai bảo vệ tại Hóc Môn bắt đầu bằng buổi khảo sát trực tiếp tại cơ sở, do nhân sự từ trụ sở Xuân Thới Sơn thực hiện.</p>
       </div>
-      <ol class="grid-step grid-step--5">
-        <li><strong>Tiếp nhận yêu cầu</strong> Chi nhánh ghi nhận loại mục tiêu, địa chỉ và thời gian cần bảo vệ qua hotline hoặc form.</li>
-        <li><strong>Khảo sát tại chỗ</strong> Nhân sự từ trụ sở đến đánh giá cổng, hàng rào, giờ giao nhận. Đầu ra: sơ đồ vị trí trực.</li>
-        <li><strong>Phương án và báo giá</strong> Đề xuất số vị trí, ca trực và nhiệm vụ từng chốt, kèm báo giá chi tiết.</li>
-        <li><strong>Ký hợp đồng, bàn giao mục tiêu</strong> Thống nhất điều khoản, bàn giao nội quy và bố trí nhân viên trong <span class="cf">[confirm]</span> giờ.</li>
-        <li><strong>Trực và kiểm tra định kỳ</strong> Đội trưởng tuần tra kiểm tra từng ca và gửi báo cáo định kỳ cho Quý khách hàng.</li>
+      <ol class="grid-step qt-7">
+        <li><strong>Bước 1: Nhận yêu cầu về dịch vụ bảo vệ</strong> Chúng tôi tiếp nhận thông tin chi tiết từ khách hàng về nhu cầu thuê dịch vụ bảo vệ tại mục tiêu (nhà máy, tòa nhà, kho xưởng, sự kiện…).</li>
+        <li><strong>Bước 2: Khảo sát mục tiêu</strong> Đội ngũ chuyên gia của chúng tôi sẽ trực tiếp đến khảo sát mục tiêu, đánh giá các yếu tố an ninh, rủi ro tiềm ẩn, từ đó để lên phương án thực thi công tác bảo vệ.</li>
+        <li><strong>Bước 3: Xây dựng phương án bảo vệ và lập bảng báo giá</strong> Công ty sẽ dựa trên kết quả khảo sát, đề xuất phương án bảo vệ tối ưu (bố trí vị trí, số lượng nhân sự, yêu cầu nghiệp vụ) và gửi báo giá dịch vụ bảo vệ cụ thể, chi tiết.</li>
+        <li><strong>Bước 4: Thỏa thuận ký kết hợp đồng</strong> Ngày và Đêm Tây Bắc Sài Gòn thảo luận chi tiết với khách hàng về phương án, điều chỉnh nếu cần và tiến hành ký kết hợp đồng dịch vụ.</li>
+        <li><strong>Bước 5: Tổ chức thực hiện</strong> Công ty lên kế hoạch chi tiết, tuyển chọn và đào tạo nhân sự phù hợp nhất với yêu cầu của mục tiêu, chuẩn bị đầy đủ trang thiết bị cần thiết.</li>
+        <li><strong>Bước 6: Triển khai hợp đồng bảo vệ</strong> Công ty bắt đầu thực hiện dịch vụ bảo vệ tại mục tiêu theo đúng phương án và các cam kết trong hợp đồng.</li>
+        <li><strong>Bước 7: Giám sát &amp; cam kết chất lượng</strong> Ngày và Đêm Tây Bắc Sài Gòn thường xuyên kiểm tra, đánh giá chất lượng dịch vụ và điều chỉnh kịp thời nếu cần, đảm bảo an ninh tuyệt đối cho khách hàng.</li>
       </ol>
       <div class="sec-outro">
         <p>Nếu nhân viên chưa đáp ứng yêu cầu, Quý khách hàng được đổi người theo <a href="https://baovengayvademtaybacsg.com/chinh-sach-cam-ket-chat-luong-dich-vu/">chính sách cam kết chất lượng dịch vụ</a>.</p>
       </div>
     </div>
   </section>
+
+  <!-- ===============================================================
+       H2 3 — Dịch vụ theo loại mục tiêu · bảng 6 dòng, anchor = tên trang đích
+       =============================================================== -->
+
+  <!-- ===============================================================
+       H2 4 — KCN ở Hóc Môn · QDH: ngắn, link-out sang landing Nhị Xuân
+       KHÔNG viết quy trình KCN chi tiết (ăn key 390 vol của landing Nhị Xuân).
+       =============================================================== -->
+
+  <!-- ===============================================================
+       H2 5 — Giá · số lấy từ /gia-dich-vu-bao-ve/ (đã dùng ở mockup KCN 04/09)
+       ⚠ Đơn vị "vị trí 24/24" là 1 hay 2 người CHƯA CHỐT — nợ audit báo giá.
+         Dải 24/24 (16–39 tr) thấp hơn 2 × ca 12h (24–32 tr) → mâu thuẫn, phải hỏi.
+       =============================================================== -->
+
+  <!-- ===============================================================
+       H2 6 — Quy trình 5 bước (danh sách tăng tiến, không xáo thứ tự)
+       =============================================================== -->
 
   <!-- ===============================================================
        H2 7 — Khách hàng tại Hóc Môn · không logo wall, không sao
@@ -3087,68 +3064,6 @@ html { scroll-padding-top: 80px; }
        Link Củ Chi / Q12 / TPHCM trỏ BÀI BLOG đang sống — trang
        /cong-ty-bao-ve/<khu-vuc>/ chưa có (404 ngày 18/12).
        =============================================================== -->
-  <section id="hoi-dap" class="band" aria-labelledby="h2-hoi-dap">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 id="h2-hoi-dap">Câu hỏi thường gặp khi thuê bảo vệ ở Hóc Môn</h2>
-        <div class="accent-line" aria-hidden="true"></div>
-        <p>Dưới đây là 5 câu hỏi doanh nghiệp ở Hóc Môn thường hỏi trước khi ký hợp đồng bảo vệ.</p>
-      </div>
-      <div class="acc faq prose">
-        <div class="acc-item is-open">
-          <h3 class="acc-q" id="faq-1">
-            <button class="acc-btn" type="button" id="fb-1" aria-expanded="true" aria-controls="fp-1">Huyện Hóc Môn nay gồm những xã nào?</button>
-          </h3>
-          <div class="acc-panel" id="fp-1" role="region" aria-labelledby="fb-1">
-            <p>Từ ngày 01/07/2025, huyện Hóc Môn không còn là đơn vị hành chính; địa bàn được sắp xếp thành các xã Hóc Môn, Bà Điểm, Xuân Thới Sơn và Đông Thạnh thuộc TP.HCM <span class="cf">[confirm]</span>. Bảng dưới giúp tra địa chỉ cũ trên hợp đồng, hoá đơn.</p>
-            <div class="tbl-scroll">
-              <table>
-                <thead><tr><th scope="col">Xã mới</th><th scope="col">Gồm xã/thị trấn cũ</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row">Xã Hóc Môn</th><td><span class="cf">[confirm theo nghị quyết sắp xếp ĐVHC 2025]</span></td></tr>
-                  <tr><th scope="row">Xã Bà Điểm</th><td><span class="cf">[confirm]</span></td></tr>
-                  <tr><th scope="row">Xã Xuân Thới Sơn</th><td><span class="cf">[confirm]</span></td></tr>
-                  <tr><th scope="row">Xã Đông Thạnh</th><td><span class="cf">[confirm]</span></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-        <div class="acc-item">
-          <h3 class="acc-q" id="faq-2">
-            <button class="acc-btn" type="button" id="fb-2" aria-expanded="false" aria-controls="fp-2">Bao lâu sau khi ký hợp đồng thì có bảo vệ trực?</button>
-          </h3>
-          <div class="acc-panel" id="fp-2" role="region" aria-labelledby="fb-2" hidden>
-            <p>Với cơ sở trong Hóc Môn, chi nhánh bố trí nhân viên trực trong vòng <span class="cf">[X] giờ</span> sau khi ký hợp đồng. Mục tiêu cần nhiều vị trí hoặc nhiều ca đêm có thể cần thêm thời gian để tuyển chọn và bàn giao.</p>
-          </div>
-        </div>
-        <div class="acc-item">
-          <h3 class="acc-q" id="faq-3">
-            <button class="acc-btn" type="button" id="fb-3" aria-expanded="false" aria-controls="fp-3">Ca 12 giờ và ca 24 giờ khác nhau thế nào?</button>
-          </h3>
-          <div class="acc-panel" id="fp-3" role="region" aria-labelledby="fb-3" hidden>
-            <p>Ca 12 giờ cần 1 nhân viên cho 1 vị trí, còn vị trí 24/24 cần 2 nhân viên chia 2 ca 12 giờ. Văn phòng làm việc ban ngày thường chỉ cần ca 12 giờ; kho xưởng có giao nhận ban đêm nên chọn 24/24. Chi phí từng loại xem ở mục <a href="#bang-gia">giá thuê dịch vụ bảo vệ tại Hóc Môn</a>.</p>
-          </div>
-        </div>
-        <div class="acc-item">
-          <h3 class="acc-q" id="faq-4">
-            <button class="acc-btn" type="button" id="fb-4" aria-expanded="false" aria-controls="fp-4">Có nhận bảo vệ ngắn hạn dịp Tết, sự kiện không?</button>
-          </h3>
-          <div class="acc-panel" id="fp-4" role="region" aria-labelledby="fb-4" hidden>
-            <p>Có, chi nhánh nhận bảo vệ ngắn hạn cho nhà xưởng nghỉ Tết và các sự kiện tại Hóc Môn, thời gian tối thiểu <span class="cf">[confirm]</span>. Chi tiết xem trang <a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-ngay-tet/">dịch vụ bảo vệ ngày Tết</a>.</p>
-          </div>
-        </div>
-        <div class="acc-item">
-          <h3 class="acc-q" id="faq-5">
-            <button class="acc-btn" type="button" id="fb-5" aria-expanded="false" aria-controls="fp-5">Ngoài Hóc Môn, công ty có triển khai ở Củ Chi, Quận 12 không?</button>
-          </h3>
-          <div class="acc-panel" id="fp-5" role="region" aria-labelledby="fb-5" hidden>
-            <p>Có, từ trụ sở Hóc Môn chi nhánh triển khai bảo vệ trên toàn TP.HCM và các tỉnh lân cận, trong đó Củ Chi và Quận 12 thuộc vùng ứng cứu nhanh. Xem thêm <a href="https://baovengayvademtaybacsg.com/blog/cong-ty-bao-ve-cu-chi/">công ty bảo vệ Củ Chi</a>, <a href="https://baovengayvademtaybacsg.com/blog/cong-ty-bao-ve-quan-12/">công ty bảo vệ quận 12</a> hoặc <a href="https://baovengayvademtaybacsg.com/blog/cong-ty-dich-vu-bao-ve-tphcm/">công ty bảo vệ TPHCM</a>.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- ===============================================================
        KẾT + CTA (outline: không heading) + form báo giá giữ từ bản KCN.
@@ -3262,8 +3177,7 @@ html { scroll-padding-top: 80px; }
 
 <!-- JSON-LD theo outline mục 4: Service (areaServed Hóc Môn) + BreadcrumbList + FAQPage.
      Bỏ BlogPosting vì trang là Page. Không khai AggregateRating. -->
-<script type="application/ld+json">
-{
+<script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -3312,55 +3226,9 @@ html { scroll-padding-top: 80px; }
           "addressCountry": "VN"
         }
       }
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Huyện Hóc Môn nay gồm những xã nào?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Từ ngày 01/07/2025, huyện Hóc Môn không còn là đơn vị hành chính; địa bàn được sắp xếp thành các xã Hóc Môn, Bà Điểm, Xuân Thới Sơn và Đông Thạnh thuộc TP.HCM [confirm]. Bảng dưới giúp tra địa chỉ cũ trên hợp đồng, hoá đơn."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Bao lâu sau khi ký hợp đồng thì có bảo vệ trực?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Với cơ sở trong Hóc Môn, chi nhánh bố trí nhân viên trực trong vòng [X] giờ sau khi ký hợp đồng. Mục tiêu cần nhiều vị trí hoặc nhiều ca đêm có thể cần thêm thời gian để tuyển chọn và bàn giao."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Ca 12 giờ và ca 24 giờ khác nhau thế nào?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Ca 12 giờ cần 1 nhân viên cho 1 vị trí, còn vị trí 24/24 cần 2 nhân viên chia 2 ca 12 giờ. Văn phòng làm việc ban ngày thường chỉ cần ca 12 giờ; kho xưởng có giao nhận ban đêm nên chọn 24/24. Chi phí từng loại xem ở mục giá thuê dịch vụ bảo vệ tại Hóc Môn."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Có nhận bảo vệ ngắn hạn dịp Tết, sự kiện không?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Có, chi nhánh nhận bảo vệ ngắn hạn cho nhà xưởng nghỉ Tết và các sự kiện tại Hóc Môn, thời gian tối thiểu [confirm]. Chi tiết xem trang dịch vụ bảo vệ ngày Tết."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Ngoài Hóc Môn, công ty có triển khai ở Củ Chi, Quận 12 không?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Có, từ trụ sở Hóc Môn chi nhánh triển khai bảo vệ trên toàn TP.HCM và các tỉnh lân cận, trong đó Củ Chi và Quận 12 thuộc vùng ứng cứu nhanh. Xem thêm công ty bảo vệ Củ Chi, công ty bảo vệ quận 12 hoặc công ty bảo vệ TPHCM."
-          }
-        }
-      ]
     }
   ]
-}
-</script>
+}</script>
 
 <script>
 /* =====================================================================
