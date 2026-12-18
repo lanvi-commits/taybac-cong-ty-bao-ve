@@ -2382,7 +2382,8 @@ p.prose { margin-top:18px; }
   --brand-hm-toc-bg: #E4F0F6;   /* tint #027BAF (cùng tông nền hero sáng) — bỏ #326C97 vì không phải màu brand */
   --brand-hm-toc-shadow: 0 2px 10px rgba(3,34,75,.10);
 }
-.toc { background:var(--brand-hm-toc-bg); border-bottom:1px solid var(--brand-border); }
+/* user 18/12 "tách hero ra": nền xám band #F7F7F7 của brand + viền trên, không còn cùng tông xanh với hero */
+.toc { background:var(--brand-bg-band); border-top:1px solid var(--brand-border); border-bottom:1px solid var(--brand-border); }
 .toc-in { gap:12px; padding-block:10px; }
 .toc ol { gap:4px; align-items:center; }
 .toc li { max-width:none; }
