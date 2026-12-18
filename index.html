@@ -2586,7 +2586,10 @@ p.prose { margin-top:18px; }
 .site-head { position:relative; }
 .toc { top:0; }
 html { scroll-padding-top: 80px; }
-:root { --brand-sec-y: clamp(24px, 2.5vw, 36px); }
+:root { --brand-sec-y: clamp(16px, 1.6vw, 24px); }
+.compact { padding-block:var(--brand-sec-y) !important; }
+#bang-gia { padding-top:var(--brand-sec-y); }
+#bang-gia .sec-head { margin-bottom:12px; } .gia-tabs { margin-top:12px; }
 
 /* Zoom ảnh khi hover (user 18/12) */
 .quote-media { overflow:hidden; border-radius:var(--brand-radius-lg); }
