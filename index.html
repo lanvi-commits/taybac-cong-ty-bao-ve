@@ -3207,6 +3207,12 @@ h4.acc-q { margin:0; font:inherit; color:inherit; letter-spacing:inherit; text-t
   .gia-tbl.gt-rv tbody tr { opacity:1; transform:none; }
   .gia-acc[open] > .gia-imgs { animation:none; }
 }
+/* user 21/12: Lý do chọn (desktop) — số của tab đang chọn nằm trong chấm tròn xanh đặc; số khác căn cùng cột 30px */
+@media (min-width:768px) {
+  #ly-do .ly-tab .ly-num { width:30px; min-width:30px; text-align:center; }
+  #ly-do .ly-item.is-on .ly-tab .ly-num { display:grid; place-items:center; width:30px; height:30px; border-radius:50%;
+    background:var(--brand-accent); color:var(--brand-on-accent); font-size:14px; line-height:1; }
+}
 </style>
 </head>
 <body>
