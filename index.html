@@ -2977,6 +2977,11 @@ h4.acc-q { margin:0; font:inherit; color:inherit; letter-spacing:inherit; text-t
 
 /* user 21/12: bản đồ khu vực căn giữa theo chiều cao cột chữ */
 @media (min-width:901px) { .kv-block .area-map .am-wrap { margin-top:auto; } }
+
+/* user 21/12: H3 + mô tả của 2 khối #tru-so trải ngang, căn giữa, H3 in hoa */
+.h3-block > .h3-head { grid-column:1 / -1; order:-2; max-width:900px; margin:0 auto; text-align:center; }
+.h3-block > .h3-head h3 { margin-bottom:12px; text-transform:uppercase; text-wrap:balance; }
+.h3-block > .h3-head p { margin:0; }
 </style>
 </head>
 <body>
@@ -3144,9 +3149,11 @@ h4.acc-q { margin:0; font:inherit; color:inherit; letter-spacing:inherit; text-t
       </div>
 
       <div class="h3-block split mt-block">
-        <div>
+        <div class="h3-head">
           <h3 id="h3-muc-tieu">Bảo vệ Ngày &amp; Đêm – CN Tây Bắc Sài Gòn nhận bảo vệ những mục tiêu nào tại Hóc Môn?</h3>
           <p class="h3-desc">Tại Hóc Môn, Bảo vệ Ngày &amp; Đêm nhận bảo vệ 6 nhóm mục tiêu: khu công nghiệp, kho xưởng, bãi giữ xe, văn phòng công ty, tòa nhà và chung cư. Mỗi mục tiêu có phương án bố trí lực lượng riêng, theo đặc thù người và phương tiện ra vào, ca trực và tài sản cần bảo vệ.</p>
+        </div>
+        <div>
           <ol class="acc mt-acc">
             <li class="acc-item is-open">
               <p class="acc-q"><button class="acc-btn" type="button" id="mtb-1" aria-expanded="true" aria-controls="mtp-1"><span class="mt-t">1. Dịch vụ bảo vệ khu công nghiệp Hóc Môn</span><span class="mt-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></button></p>
@@ -3186,9 +3193,11 @@ h4.acc-q { margin:0; font:inherit; color:inherit; letter-spacing:inherit; text-t
       <p class="mt-more">Trên đây là 6 dịch vụ bảo vệ nổi bật tại Hóc Môn. Nếu doanh nghiệp cần một loại hình bảo vệ khác, hãy liên hệ Bảo vệ Ngày &amp; Đêm – CN Tây Bắc Sài Gòn qua hotline <a href="tel:0931638768"><strong>0931 638 768</strong></a> để được tư vấn phương án phù hợp.</p>
 
       <div class="h3-block split kv-block">
-        <div>
+        <div class="h3-head">
           <h3 id="h3-khu-vuc">Bảo vệ Ngày &amp; Đêm – CN Tây Bắc Sài Gòn nhận bảo vệ tại khu vực nào của Hóc Môn?</h3>
-                    <p>Công ty Bảo vệ Ngày &amp; Đêm – Chi nhánh Tây Bắc Sài Gòn cung cấp dịch vụ bảo vệ toàn diện tại khu vực Hóc Môn, bao gồm các xã: <strong>Hóc Môn</strong>, <strong>Bà Điểm</strong>, <strong>Xuân Thới Sơn</strong> và <strong>Đông Thạnh</strong>.</p>
+          <p>Công ty Bảo vệ Ngày &amp; Đêm – Chi nhánh Tây Bắc Sài Gòn cung cấp dịch vụ bảo vệ toàn diện tại khu vực Hóc Môn, bao gồm các xã: <strong>Hóc Môn</strong>, <strong>Bà Điểm</strong>, <strong>Xuân Thới Sơn</strong> và <strong>Đông Thạnh</strong>.</p>
+        </div>
+        <div>
           <ul class="loc-list">
             <li class="loc-row is-open" data-k="hq"><button class="loc-btn" type="button" id="locb-0" aria-expanded="true" aria-controls="locp-0"><span class="loc-name">Trụ sở 52/7 Nguyễn Văn Bứa</span><span class="loc-tag">Trụ sở chi nhánh</span></button><div class="loc-panel" id="locp-0"><p>Trụ sở chi nhánh nằm trên đường Nguyễn Văn Bứa, xã Xuân Thới Sơn, cùng xã với <a href="https://baovengayvademtaybacsg.com/dich-vu/bao-ve-khu-cong-nghiep/kcn-nhi-xuan/">KCN Nhị Xuân</a>, nên tổ ứng cứu có mặt tại phần lớn cơ sở trong Hóc Môn trong vòng 30 phút. Nguyễn Văn Bứa là trục nối Quốc lộ 22 với hướng Đức Hòa (Long An), thuận đường tới cả khu dân cư lẫn các cụm nhà xưởng.</p></div></li>
             <li class="loc-row" data-k="kcn"><button class="loc-btn" type="button" id="locb-1" aria-expanded="false" aria-controls="locp-1"><span class="loc-name">KCN Nhị Xuân</span><span class="loc-dist">khoảng 7,5 km</span></button><div class="loc-panel" id="locp-1" hidden><p>Cùng xã Xuân Thới Sơn, cách trụ sở khoảng 7,5 km đường bộ, khoảng 8–17 phút đi xe.</p></div></li>
