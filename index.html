@@ -3213,6 +3213,12 @@ h4.acc-q { margin:0; font:inherit; color:inherit; letter-spacing:inherit; text-t
   #ly-do .ly-item.is-on .ly-tab .ly-num { display:grid; place-items:center; width:30px; height:30px; border-radius:50%;
     background:var(--brand-accent); color:var(--brand-on-accent); font-size:14px; line-height:1; }
 }
+/* user 21/12 (lần 2): Lý do chọn desktop — mọi số trong vòng tròn: chưa chọn nền xanh nhạt chữ xanh, đang chọn xanh đặc chữ trắng */
+@media (min-width:768px) {
+  #ly-do .ly-tab .ly-num { display:grid; place-items:center; width:32px; min-width:32px; height:32px; border-radius:50%;
+    background:var(--brand-accent-pale); color:var(--brand-accent-hover); font-size:14px; line-height:1; }
+  #ly-do .ly-item.is-on .ly-tab .ly-num { width:32px; height:32px; background:var(--brand-accent); color:var(--brand-on-accent); }
+}
 </style>
 </head>
 <body>
