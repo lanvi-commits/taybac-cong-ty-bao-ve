@@ -3069,6 +3069,11 @@ h4.acc-q { margin:0; font:inherit; color:inherit; letter-spacing:inherit; text-t
 #danh-gia-google .gr-card.has-pic .gr-pic { margin:0 18px 18px; border-radius:10px; }
 @media (max-width:1023px) { #danh-gia-google .gr-card { flex-basis:calc((100% - 16px) / 2); } }
 @media (max-width:767px) { #danh-gia-google .gr-card { flex-basis:88%; } }
+
+/* user 21/12: ảnh review Google zoom khi rê chuột */
+#danh-gia-google .gr-pic img { transition:transform .6s cubic-bezier(.2,.7,.2,1); transform-origin:50% 50%; }
+#danh-gia-google .gr-card:hover .gr-pic img { transform:scale(1.06); }
+@media (prefers-reduced-motion: reduce) { #danh-gia-google .gr-pic img { transition:none; } #danh-gia-google .gr-card:hover .gr-pic img { transform:none; } }
 </style>
 </head>
 <body>
