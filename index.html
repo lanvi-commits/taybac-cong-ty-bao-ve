@@ -2846,6 +2846,8 @@ main .sec-head, main .compact .sec-head { margin-bottom:18px; } main #bang-gia .
 /* Lý do chọn: thẻ accordion + ảnh đứng yên khi cuộn (user 18/12) */
 #ly-do .ly-grid { align-items:start; }
 #ly-do .why-media { position:sticky; top:96px; aspect-ratio:20/21; }
+/* user 21/12: 2 ảnh chồng to bằng nhau (cũ: ảnh trên 86%×64%, ảnh dưới 70%×50%) */
+#ly-do .ly-pair .ly-a, #ly-do .ly-pair .ly-b { width:74%; height:56%; }
 .ly-acc { gap:12px; }
 .ly-acc .acc-item { border:1px solid var(--brand-border); border-radius:18px; background:var(--brand-bg);
   box-shadow:0 2px 10px rgba(3,34,75,.06); overflow:hidden; }
