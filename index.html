@@ -3117,6 +3117,12 @@ h4.acc-q { margin:0; font:inherit; color:inherit; letter-spacing:inherit; text-t
 /* user 21/12: mô tả dưới heading (H1 hero, H2 .sec-head, H3 .h3-head, đoạn mở Bảng giá, khung tính giá) = 15px desktop / 14px mobile */
 #hm-hero-text, #hm-hero-text p, main .sec-head p:not(.sec-title), main .h3-block > .h3-head p, main #bang-gia .gia-intro > p:first-of-type, main .gia-calc .gc-lead { font-size:15px; }
 @media (max-width:767px) { #hm-hero-text, #hm-hero-text p, main .sec-head p:not(.sec-title), main .h3-block > .h3-head p, main #bang-gia .gia-intro > p:first-of-type, main .gia-calc .gc-lead { font-size:14px; } }
+/* user 21/12: H1 mobile 1 hàng — cỡ co theo bề rộng (6,2vw, trần 36px); ≥343px vừa 1 hàng, nhỏ hơn tự xuống dòng */
+@media (max-width:767px) { #h1-page { font-size:clamp(20px, 5.8vw, 36px); } }   /* 21/12: 6,2vw → 5,8vw khi H1 đổi câu dài, giữ 2 hàng */
+/* user 21/12 (lần 2): cỡ H1 mobile phải đặt cả trên span.h1-main (span có font-size riêng) */
+@media (max-width:767px) { #h1-page .h1-main { font-size:inherit; } }
+/* user 21/12: H1 mới dài (52 ký tự) không còn vừa 1 hàng desktop → bỏ nowrap (≥1101px), xuống dòng cân */
+@media (min-width:1101px) { .hm-hero .h1-main { white-space:normal; text-wrap:balance; } }
 </style>
 </head>
 <body>
@@ -3207,7 +3213,7 @@ h4.acc-q { margin:0; font:inherit; color:inherit; letter-spacing:inherit; text-t
 
         <!-- H1 user chốt 18/12: thêm "uy tín", BỎ dòng phụ "– Bảo vệ Ngày & Đêm CN Tây Bắc Sài Gòn"
              (outline ghi H1 có tên chi nhánh — tên đã nằm ở logo, title, intro). -->
-        <h1 id="h1-page"><span class="h1-main">Công ty bảo vệ Hóc Môn uy tín</span></h1>
+        <h1 id="h1-page"><span class="h1-main">Công ty dịch vụ bảo vệ Hóc&nbsp;Môn uy tín, chuyên nghiệp</span></h1>
 
         <div class="hm-hero-text" id="hm-hero-text">
           <!-- Nội dung hero: user gửi 18/12, giữ nguyên văn. -->
@@ -3277,7 +3283,7 @@ h4.acc-q { margin:0; font:inherit; color:inherit; letter-spacing:inherit; text-t
   <section id="tru-so" aria-labelledby="h2-tru-so">
     <div class="wrap">
       <div class="sec-head">
-        <h2 id="h2-tru-so">Dịch vụ bảo vệ Hóc Môn chuyên nghiệp, uy tín tại Bảo vệ Ngày &amp; Đêm – CN Tây Bắc Sài Gòn</h2>
+        <h2 id="h2-tru-so">Dịch vụ bảo vệ Hóc Môn tại Bảo vệ Ngày &amp; Đêm – CN Tây Bắc Sài Gòn</h2>
         <div class="accent-line" aria-hidden="true"></div>
         <p>Bảo vệ Ngày &amp; Đêm – Chi nhánh Tây Bắc Sài Gòn đặt trụ sở tại 52/7 Nguyễn Văn Bứa, xã Xuân Thới Sơn, nhận bảo vệ 6 nhóm mục tiêu trên địa bàn Hóc Môn: khu công nghiệp, kho xưởng, bãi giữ xe, văn phòng công ty, tòa nhà và chung cư. Mỗi mục tiêu có phương án bố trí lực lượng riêng, theo đặc thù người và phương tiện ra vào, ca trực và tài sản cần bảo vệ.</p>
       </div>
@@ -3370,7 +3376,7 @@ h4.acc-q { margin:0; font:inherit; color:inherit; letter-spacing:inherit; text-t
 
       <div class="h3-block kh-block" id="khach-hang">
         <div class="h3-head">
-          <h3 id="h3-khach-hang">Doanh nghiệp tại Hóc Môn đang thuê bảo vệ của hệ thống Bảo vệ Ngày &amp; Đêm</h3>
+          <h3 id="h3-khach-hang">Doanh nghiệp tại Hóc Môn đã thuê bảo vệ của hệ thống Bảo vệ Ngày &amp; Đêm</h3>
           <p>Tại Hóc Môn, Ngày &amp; Đêm đang bảo vệ các doanh nghiệp sản xuất và thương mại như Bao bì Nhựa Nguyên Khang trên đường Phạm Văn Sáng. Hai mục tiêu đang bảo vệ dưới đây có chung một yêu cầu: kiểm soát chặt người, xe và hàng hoá ra vào nhà xưởng.</p>
         </div>
       <div class="kh-wrap">
@@ -3497,7 +3503,7 @@ h4.acc-q { margin:0; font:inherit; color:inherit; letter-spacing:inherit; text-t
   <section id="danh-gia-google" class="band" aria-labelledby="h2-danh-gia-google">
     <div class="wrap">
       <div class="sec-head">
-        <h2 id="h2-danh-gia-google">Khách hàng đánh giá dịch vụ bảo vệ Hóc Môn của Bảo vệ Ngày &amp; Đêm – CN Tây Bắc Sài Gòn</h2>
+        <h2 id="h2-danh-gia-google">Khách hàng nói gì về dịch vụ bảo vệ Hóc Môn?</h2>
         <div class="accent-line" aria-hidden="true"></div>
         <p>Đánh giá thực tế trên Google Maps của chi nhánh tại 52/7 Nguyễn Văn Bứa, xã Xuân Thới Sơn.</p>
       </div>
