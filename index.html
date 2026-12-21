@@ -3031,6 +3031,27 @@ h4.acc-q { margin:0; font:inherit; color:inherit; letter-spacing:inherit; text-t
   .gr-body { padding:18px; }
 }
 @media (prefers-reduced-motion: reduce) { .gr-btn, .gr-nav .qt-btn, .gr-nav .qt-fill { transition:none; } }
+
+/* user 21/12: thanh điểm Google nhỏ lại */
+#danh-gia-google .gr-bar { gap:8px 12px; padding:10px 14px; border-radius:14px; }
+#danh-gia-google .gr-g-lg svg { width:22px; height:22px; }
+#danh-gia-google .gr-stars-lg { font-size:17px; }
+#danh-gia-google .gr-score { font-size:20px; }
+#danh-gia-google .gr-count { font-size:14px; }
+#danh-gia-google .gr-btn { min-height:40px; gap:8px; padding:4px 14px 4px 4px; font-size:14px; }
+#danh-gia-google .gr-btn .gr-g { width:30px; height:30px; }
+#danh-gia-google .gr-btn .gr-g svg { width:17px; height:17px; }
+#danh-gia-google .gr-btn .gr-arr { width:17px; height:17px; }
+@media (max-width:767px) { #danh-gia-google .gr-btn { min-height:44px; } }   /* ô chạm tối thiểu 44px trên mobile */
+
+/* user 21/12: ảnh review nằm dưới phần chữ */
+#danh-gia-google .gr-card.has-pic { grid-template-columns:1fr; grid-template-rows:1fr auto; }
+#danh-gia-google .gr-card.has-pic .gr-body { padding-bottom:16px; }
+#danh-gia-google .gr-card.has-pic .gr-pic { order:0; aspect-ratio:16/10; margin:0 24px 24px; border-radius:12px; overflow:hidden; }
+@media (max-width:767px) {
+  #danh-gia-google .gr-card.has-pic { grid-template-rows:1fr auto; }
+  #danh-gia-google .gr-card.has-pic .gr-pic { margin:0 18px 18px; }
+}
 </style>
 </head>
 <body>
