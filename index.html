@@ -3055,6 +3055,20 @@ h4.acc-q { margin:0; font:inherit; color:inherit; letter-spacing:inherit; text-t
 
 /* user 21/12: Khách hàng chuyển vào #tru-so dưới khối khu vực, tiêu đề H3 căn giữa in hoa */
 .kh-block > .h3-head { margin-bottom:24px; }
+
+/* user 21/12: thẻ đánh giá Google nhỏ lại */
+#danh-gia-google .gr-list { gap:16px; }
+#danh-gia-google .gr-card { flex-basis:calc((100% - 32px) / 3); min-height:0; border-radius:16px; }
+#danh-gia-google .gr-body { padding:18px 18px 12px; }
+#danh-gia-google .gr-name { font-size:16px; }
+#danh-gia-google .gr-head .gr-g { width:30px; height:30px; }
+#danh-gia-google .gr-head .gr-g svg { width:16px; height:16px; }
+#danh-gia-google .gr-meta { margin:4px 0 10px; font-size:13px; }
+#danh-gia-google .gr-meta .gr-stars { font-size:15px; }
+#danh-gia-google .gr-q { font-size:15px; line-height:1.6; }
+#danh-gia-google .gr-card.has-pic .gr-pic { margin:0 18px 18px; border-radius:10px; }
+@media (max-width:1023px) { #danh-gia-google .gr-card { flex-basis:calc((100% - 16px) / 2); } }
+@media (max-width:767px) { #danh-gia-google .gr-card { flex-basis:88%; } }
 </style>
 </head>
 <body>
