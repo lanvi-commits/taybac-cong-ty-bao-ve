@@ -3114,6 +3114,9 @@ h4.acc-q { margin:0; font:inherit; color:inherit; letter-spacing:inherit; text-t
 @media (max-width:767px) { #h1-page { text-align:center; text-wrap:balance; } }
 /* user 21/12: thẻ Lý do chọn ở mobile cao bằng nhau (trước kế thừa align-items:start của grid desktop) */
 @media (max-width:767px) { #ly-track { align-items:stretch; } }
+/* user 21/12: mô tả dưới heading (H1 hero, H2 .sec-head, H3 .h3-head, đoạn mở Bảng giá, khung tính giá) = 15px desktop / 14px mobile */
+#hm-hero-text, #hm-hero-text p, main .sec-head p:not(.sec-title), main .h3-block > .h3-head p, main #bang-gia .gia-intro > p:first-of-type, main .gia-calc .gc-lead { font-size:15px; }
+@media (max-width:767px) { #hm-hero-text, #hm-hero-text p, main .sec-head p:not(.sec-title), main .h3-block > .h3-head p, main #bang-gia .gia-intro > p:first-of-type, main .gia-calc .gc-lead { font-size:14px; } }
 </style>
 </head>
 <body>
