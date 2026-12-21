@@ -3052,6 +3052,9 @@ h4.acc-q { margin:0; font:inherit; color:inherit; letter-spacing:inherit; text-t
   #danh-gia-google .gr-card.has-pic { grid-template-rows:1fr auto; }
   #danh-gia-google .gr-card.has-pic .gr-pic { margin:0 18px 18px; }
 }
+
+/* user 21/12: Khách hàng chuyển vào #tru-so dưới khối khu vực, tiêu đề H3 căn giữa in hoa */
+.kh-block > .h3-head { margin-bottom:24px; }
 </style>
 </head>
 <body>
@@ -3297,6 +3300,34 @@ h4.acc-q { margin:0; font:inherit; color:inherit; letter-spacing:inherit; text-t
           <a class="btn am-btn" href="https://www.google.com/maps?cid=4555281121187319784" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg> Xem trên Google Maps</a>
         </figure>
       </div>
+
+      <div class="h3-block kh-block" id="khach-hang">
+        <div class="h3-head">
+          <h3 id="h3-khach-hang">Khách hàng tại Hóc Môn đã sử dụng dịch vụ bảo vệ Hóc Môn của hệ thống Bảo vệ Ngày &amp; Đêm</h3>
+          <p>Tại Hóc Môn, Ngày &amp; Đêm đang bảo vệ các doanh nghiệp sản xuất và thương mại như Bao bì Nhựa Nguyên Khang trên đường Phạm Văn Sáng. Hai mục tiêu đang bảo vệ dưới đây có chung một yêu cầu: kiểm soát chặt người, xe và hàng hoá ra vào nhà xưởng.</p>
+        </div>
+      <div class="kh-wrap">
+        <ul class="kh-list" id="kh-track">
+          <li><div class="kh-txt">
+            <p class="kh-tag">nhà xưởng sản xuất bao bì nhựa</p>
+            <p class="kh-name">Công ty TNHH SX – TM XNK Bao bì Nhựa Nguyên Khang</p>
+            <p class="kh-addr"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>28/2 Phạm Văn Sáng, xã Bà Điểm (xã Xuân Thới Thượng cũ), TP.HCM</span></p>
+            <p class="kh-desc">Bảo vệ trực cổng chính, kiểm soát xe chở nguyên liệu vào và hàng thành phẩm xuất xưởng.</p>
+          </div></li>
+          <li><div class="kh-txt">
+            <p class="kh-tag">cơ sở sản xuất và xuất nhập khẩu</p>
+            <p class="kh-name">Công ty TNHH SX TM DV XNK Nguyễn Văn Nây</p>
+            <p class="kh-addr"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>1/9A ấp Xuân Thới Đông 1, xã Xuân Thới Sơn (xã Xuân Thới Đông cũ), TP.HCM</span></p>
+            <p class="kh-desc">Bảo vệ kiểm soát người, phương tiện ra vào và đối chiếu chứng từ khi giao nhận hàng.</p>
+          </div></li>
+        </ul>
+        <div class="qt-nav" data-for="kh-track" role="group" aria-label="Chuyển khách hàng" hidden><button class="qt-btn qt-prev" type="button" aria-label="Khách hàng trước" aria-controls="kh-track"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button class="qt-btn qt-next" type="button" aria-label="Khách hàng sau" aria-controls="kh-track"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><span class="qt-bar" aria-hidden="true"><span class="qt-fill"></span></span></div>
+        
+      </div>
+      <div class="sec-outro">
+        <p>Mỗi khách hàng tại Hóc Môn được bố trí lực lượng theo kết quả khảo sát riêng. Vì vậy, khi chọn công ty bảo vệ, doanh nghiệp nên đánh giá trên chính đặc điểm cơ sở của mình, theo các tiêu chí dưới đây.</p>
+      </div>
+      </div>
     </div>
   </section>
 
@@ -3469,36 +3500,6 @@ h4.acc-q { margin:0; font:inherit; color:inherit; letter-spacing:inherit; text-t
        2 khách lấy từ bài cũ /blog/cong-ty-bao-ve-hoc-mon/. Vị trí trực là
        suy từ ngành nghề → [confirm]. Còn hợp đồng + được nêu tên → [confirm].
        =============================================================== -->
-  <section id="khach-hang" aria-labelledby="h2-khach-hang">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 id="h2-khach-hang">Khách hàng tại Hóc Môn đã sử dụng dịch vụ bảo vệ Hóc Môn của hệ thống Bảo vệ Ngày &amp; Đêm</h2>
-        <div class="accent-line" aria-hidden="true"></div>
-        <p>Tại Hóc Môn, Ngày &amp; Đêm đang bảo vệ các doanh nghiệp sản xuất và thương mại như Bao bì Nhựa Nguyên Khang trên đường Phạm Văn Sáng. Hai mục tiêu đang bảo vệ dưới đây có chung một yêu cầu: kiểm soát chặt người, xe và hàng hoá ra vào nhà xưởng.</p>
-      </div>
-      <div class="kh-wrap">
-        <ul class="kh-list" id="kh-track">
-          <li><div class="kh-txt">
-            <p class="kh-tag">nhà xưởng sản xuất bao bì nhựa</p>
-            <p class="kh-name">Công ty TNHH SX – TM XNK Bao bì Nhựa Nguyên Khang</p>
-            <p class="kh-addr"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>28/2 Phạm Văn Sáng, xã Bà Điểm (xã Xuân Thới Thượng cũ), TP.HCM</span></p>
-            <p class="kh-desc">Bảo vệ trực cổng chính, kiểm soát xe chở nguyên liệu vào và hàng thành phẩm xuất xưởng.</p>
-          </div></li>
-          <li><div class="kh-txt">
-            <p class="kh-tag">cơ sở sản xuất và xuất nhập khẩu</p>
-            <p class="kh-name">Công ty TNHH SX TM DV XNK Nguyễn Văn Nây</p>
-            <p class="kh-addr"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>1/9A ấp Xuân Thới Đông 1, xã Xuân Thới Sơn (xã Xuân Thới Đông cũ), TP.HCM</span></p>
-            <p class="kh-desc">Bảo vệ kiểm soát người, phương tiện ra vào và đối chiếu chứng từ khi giao nhận hàng.</p>
-          </div></li>
-        </ul>
-        <div class="qt-nav" data-for="kh-track" role="group" aria-label="Chuyển khách hàng" hidden><button class="qt-btn qt-prev" type="button" aria-label="Khách hàng trước" aria-controls="kh-track"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button class="qt-btn qt-next" type="button" aria-label="Khách hàng sau" aria-controls="kh-track"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><span class="qt-bar" aria-hidden="true"><span class="qt-fill"></span></span></div>
-        
-      </div>
-      <div class="sec-outro">
-        <p>Mỗi khách hàng tại Hóc Môn được bố trí lực lượng theo kết quả khảo sát riêng. Vì vậy, khi chọn công ty bảo vệ, doanh nghiệp nên đánh giá trên chính đặc điểm cơ sở của mình, theo các tiêu chí dưới đây.</p>
-      </div>
-    </div>
-  </section>
 
   <!-- ===============================================================
        CONTEXTUAL BORDER — H2 8 tiêu chí (RQ). Viết dạng tự kiểm, không lặp H3 pháp nhân.
