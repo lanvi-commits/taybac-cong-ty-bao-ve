@@ -2941,6 +2941,11 @@ main .sec-head, main .compact .sec-head { margin-bottom:18px; } main #bang-gia .
 }
 @media (prefers-reduced-motion: reduce) { .kh-wrap .kh-list > li { transition:none; } .kh-wrap .kh-list > li:hover { transform:none; } }
 
+/* Nút "Gọi 0931 638 768" hero + khung tính giá: hạ đỏ 1 bậc (user 21/12) */
+.hero-cta .btn-cta, .gc-ctas .btn-cta { background:var(--brand-cta-hover); border-color:var(--brand-cta-hover); }
+.hero-cta .btn-cta:hover, .gc-ctas .btn-cta:hover { background:var(--brand-cta-active); border-color:var(--brand-cta-active); }
+.hero-cta .btn-cta:active, .gc-ctas .btn-cta:active { background:#990000; border-color:#990000; }
+
 /* CTA dạng <button onclick> (user 18/12): xoá kiểu mặc định của trình duyệt.
    :where() = độ ưu tiên 0, nên mọi rule theo class của từng nút vẫn thắng. */
 :where(button.cta-oc) { font:inherit; letter-spacing:inherit; color:inherit; background:transparent; border:0; margin:0; cursor:pointer; -webkit-appearance:none; appearance:none; }
