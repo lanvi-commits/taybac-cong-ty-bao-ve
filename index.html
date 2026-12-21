@@ -2885,6 +2885,26 @@ main .sec-head, main .compact .sec-head { margin-bottom:18px; } main #bang-gia .
 .ly-pics .ly-fr:hover img { transform:scale(1.06); }
 .ly-panel p { margin:0 0 16px; }
 #ly-do .ly-cta { margin-top:28px; }
+/* user 21/12 (lần 3): thanh tiêu đề "giống AI" (viền thẻ + vạch trái + bóng + chấm số + vòng focus) → kiểu mục lục:
+   chỉ đường kẻ mảnh ngăn dòng, số chữ trơn, dòng đang chọn đổi màu + mũi tên chỉ sang khung nội dung. Chỉ desktop/tablet. */
+@media (min-width:768px) {
+  .ly-tabs { row-gap:0; }
+  .ly-tab, .ly-item.is-on .ly-tab { min-height:0; padding:15px 6px 15px 2px; border:0; border-top:1px solid var(--brand-border);
+    border-radius:0; background:none; box-shadow:none; }
+  .ly-item:last-child .ly-tab { border-bottom:1px solid var(--brand-border); }
+  .ly-tab .ly-num, .ly-item.is-on .ly-tab .ly-num { width:auto; min-width:26px; height:auto; display:block; border-radius:0; background:none;
+    color:var(--brand-muted); font-size:15px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .ly-tab:hover { background:none; color:var(--brand-accent-hover); }
+  .ly-item.is-on .ly-tab { color:var(--brand-accent-hover); }
+  .ly-item.is-on .ly-tab .ly-num { color:var(--brand-accent); }
+  .ly-tab::after { content:""; flex:none; width:18px; height:18px; margin-left:auto; background:currentColor; opacity:0;
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+            mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+    transform:translateX(-6px); transition:opacity .2s ease-out, transform .2s ease-out; }
+  .ly-item.is-on .ly-tab::after { opacity:1; transform:none; }
+  .ly-tab:focus-visible { outline:2px solid var(--brand-accent); outline-offset:-2px; border-radius:6px; }
+}
+@media (min-width:768px) and (prefers-reduced-motion: reduce) { .ly-tab::after { transition:none; transform:none; } }
 @media (max-width:767px) {
   .ly-tabs { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-x:contain; scrollbar-width:none; padding-bottom:6px; }
   .ly-tabs::-webkit-scrollbar { display:none; }
