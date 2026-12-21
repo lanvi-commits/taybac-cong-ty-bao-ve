@@ -4569,5 +4569,39 @@ h4.acc-q { margin:0; font:inherit; color:inherit; letter-spacing:inherit; text-t
   });
 })();
 </script>
+<script>
+/* Slider tự chuyển (user 21/12): 4,5 giây/thẻ, tới thẻ cuối thì quay về đầu. Dừng khi rê chuột/focus;
+   người dùng chạm, kéo hoặc bấm ‹ › thì nghỉ 8 giây rồi chạy tiếp. */
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var NGHI = 4500, NGHI_SAU_TAY = 8000;
+  Array.prototype.forEach.call(document.querySelectorAll('.qt-nav[data-for]'), function (nav) {
+    var t = document.getElementById(nav.getAttribute('data-for'));
+    if (!t) return;
+    var hover = false, focus = false, thay = false, hoanDen = 0, timer = 0;
+    function step() { var li = t.children[0], g = parseFloat(getComputedStyle(t).columnGap) || 0; return li ? li.offsetWidth + g : t.clientWidth; }
+    function chay() {
+      var max = t.scrollWidth - t.clientWidth;
+      if (max <= 2 || hover || focus || !thay || document.hidden || Date.now() < hoanDen) return;
+      if (t.scrollLeft >= max - 2) t.scrollTo({ left: 0, behavior: 'smooth' });
+      else t.scrollBy({ left: step(), behavior: 'smooth' });
+    }
+    function tamNghi() { hoanDen = Date.now() + NGHI_SAU_TAY; }
+    [t, nav].forEach(function (el) {
+      el.addEventListener('mouseenter', function () { hover = true; });
+      el.addEventListener('mouseleave', function () { hover = false; tamNghi(); });
+      el.addEventListener('focusin', function () { focus = true; });
+      el.addEventListener('focusout', function () { focus = false; tamNghi(); });
+      el.addEventListener('pointerdown', tamNghi, { passive: true });
+    });
+    t.addEventListener('touchstart', tamNghi, { passive: true });
+    t.addEventListener('wheel', tamNghi, { passive: true });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { es.forEach(function (e) { thay = e.isIntersecting; if (thay) hoanDen = Date.now() + 3000; }   /* vừa cuộn tới: cho đọc ít nhất 3 giây */); }, { threshold: 0.4 }).observe(t);
+    } else { thay = true; }
+    hoanDen = 0; timer = setInterval(chay, NGHI);
+  });
+})();
+</script>
 </body>
 </html>
