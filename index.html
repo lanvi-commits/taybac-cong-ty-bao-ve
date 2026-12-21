@@ -3167,6 +3167,13 @@ h4.acc-q { margin:0; font:inherit; color:inherit; letter-spacing:inherit; text-t
   .gia-tbl--pp thead th:first-child, .gia-tbl--pp tbody th { width:30%; }
   .gia-tbl--pp .gt-n { white-space:normal; }
 }
+/* user 21/12: desktop/tablet — H2 (.sec-head) + H3 (.h3-head) dàn rộng hết khung như H3 Khách hàng; đoạn mô tả giữ bề ngang cũ */
+@media (min-width:768px) {
+  main .sec-head, main .h3-block > .h3-head { max-width:none; }
+  main .sec-head > p:not(.sec-title) { max-width:820px; margin-inline:auto; }
+  main .h3-block > .h3-head > p { max-width:900px; margin-inline:auto; }
+  main .sec-head h2, main .h3-block > .h3-head h3 { text-wrap:wrap; }
+}
 </style>
 </head>
 <body>
