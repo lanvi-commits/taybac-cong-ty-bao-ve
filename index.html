@@ -3219,6 +3219,18 @@ h4.acc-q { margin:0; font:inherit; color:inherit; letter-spacing:inherit; text-t
     background:var(--brand-accent-pale); color:var(--brand-accent-hover); font-size:14px; line-height:1; }
   #ly-do .ly-item.is-on .ly-tab .ly-num { width:32px; height:32px; background:var(--brand-accent); color:var(--brand-on-accent); }
 }
+/* user 22/12: tooltip trên màn cảm ứng chỉ theo chạm (.is-open) — bỏ :hover/:focus-within dính sau khi chạm gây chồng/đè */
+@media (hover:none) {
+  .tip:hover .tip-bubble, .tip:focus-within .tip-bubble { opacity:0; pointer-events:none; }
+  .tip.is-open .tip-bubble { opacity:1; pointer-events:auto; transform:translateX(-50%) translateY(0); }
+  .tip.is-open.is-dismissed .tip-bubble { opacity:0; pointer-events:none; }
+}
+/* user 22/12: Khu vực khác — mobile luôn 3 cột, kéo ngang để xem tiếp (cột ~62% màn, ló cột sau làm gợi ý) */
+@media (max-width:767px) {
+  .kvk-grid { grid-template-columns:repeat(3, max(220px, 62vw)); overflow-x:auto; overscroll-behavior-x:contain;
+    -webkit-overflow-scrolling:touch; scrollbar-width:thin; }
+  .kvk-grid a { white-space:nowrap; }
+}
 </style>
 </head>
 <body>
@@ -4607,10 +4619,11 @@ h4.acc-q { margin:0; font:inherit; color:inherit; letter-spacing:inherit; text-t
       else t.scrollBy({ left: step(), behavior: 'smooth' });
     }
     function tamNghi() { hoanDen = Date.now() + NGHI_SAU_TAY; }
+    var coChuot = window.matchMedia('(hover: hover)').matches;   /* 22/12: màn cảm ứng giữ "hover" sau khi chạm → slider dừng mãi */
     [t, nav].forEach(function (el) {
-      el.addEventListener('mouseenter', function () { hover = true; });
+      el.addEventListener('mouseenter', function () { if (coChuot) hover = true; });
       el.addEventListener('mouseleave', function () { hover = false; tamNghi(); });
-      el.addEventListener('focusin', function () { focus = true; });
+      el.addEventListener('focusin', function (e) { focus = e.target.matches(':focus-visible'); });   /* chỉ dừng khi focus bằng bàn phím */
       el.addEventListener('focusout', function () { focus = false; tamNghi(); });
       el.addEventListener('pointerdown', tamNghi, { passive: true });
     });
@@ -4621,6 +4634,28 @@ h4.acc-q { margin:0; font:inherit; color:inherit; letter-spacing:inherit; text-t
     } else { thay = true; }
     hoanDen = 0; timer = setInterval(chay, NGHI);
   });
+})();
+</script>
+<script>
+/* Tooltip chỉ mở 1 cái (user 22/12): iOS Safari chạm nút không cho focus nên tooltip cũ không tự đóng.
+   Mở 1 cái thì đóng các cái khác; chạm/bấm ra ngoài thì đóng hết. */
+(function () {
+  var tips = Array.prototype.slice.call(document.querySelectorAll('.tip'));
+  if (!tips.length) return;
+  function dong(t) { if (t.classList.contains('is-open') || t.matches(':hover') || t.contains(document.activeElement)) { t.classList.remove('is-open'); t.classList.add('is-dismissed'); } }
+  tips.forEach(function (tip) {
+    var btn = tip.querySelector('.tip-btn'); if (!btn) return;
+    btn.addEventListener('click', function () {          /* chạy SAU handler bật/tắt có sẵn */
+      if (!tip.classList.contains('is-open')) return;
+      tips.forEach(function (o) { if (o !== tip) dong(o); });
+    });
+  });
+  function ngoai(e) {
+    if (e.target.closest && e.target.closest('.tip')) return;
+    tips.forEach(dong);
+  }
+  document.addEventListener('click', ngoai);
+  document.addEventListener('touchstart', ngoai, { passive: true });
 })();
 </script>
 </body>
