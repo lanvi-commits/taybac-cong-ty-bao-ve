@@ -474,7 +474,7 @@ figcaption { font-size:var(--brand-fs-xs); color:var(--brand-muted);
 .acc-btn { display:block; width:100%; text-align:left;
        padding:14px clamp(14px,1.6vw,20px);
        background:none; border:none; cursor:pointer;
-       font-family:var(--brand-heading); font-size:var(--brand-fs-lg);
+       font-family:var(--brand-heading); font-size:17px;
        font-weight:700; line-height:1.35; color:var(--brand-accent-hover);
        transition:color var(--brand-dur-base) var(--brand-ease),
                   background-color var(--brand-dur-base) var(--brand-ease); }
@@ -1623,6 +1623,7 @@ caption.vh { height:0; padding:0; margin:0; border:0; overflow:hidden; clip-path
   #ly-do .ly-pics .ly-fr { aspect-ratio:2.4/1; border-radius:10px; }
 }
 @media (max-width:767px) and (prefers-reduced-motion: reduce) { #ly-do .ly-tab::after { transition:none; } }
+@media (max-width:767px) { .acc-btn, .loc-name { font-size:16px; } }
 </style>
 </head>
 <body>
