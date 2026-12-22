@@ -4549,10 +4549,12 @@ h4.acc-q { margin:0; font:inherit; color:inherit; letter-spacing:inherit; text-t
     function update() {
       var max = t.scrollWidth - t.clientWidth;
       fill.style.width = (max > 0 ? (t.scrollLeft + t.clientWidth) / t.scrollWidth * 100 : 100) + '%';
-      prev.disabled = t.scrollLeft <= 2; next.disabled = t.scrollLeft >= max - 2;
+      prev.disabled = next.disabled = max <= 2;   /* 22/12: quay vòng — › ở thẻ cuối về thẻ đầu, ‹ ở thẻ đầu tới thẻ cuối */
     }
-    prev.addEventListener('click', function () { t.scrollBy({ left: -step(), behavior: smooth }); });
-    next.addEventListener('click', function () { t.scrollBy({ left: step(), behavior: smooth }); });
+    prev.addEventListener('click', function () { var max = t.scrollWidth - t.clientWidth;
+      if (t.scrollLeft <= 2) t.scrollTo({ left: max, behavior: smooth }); else t.scrollBy({ left: -step(), behavior: smooth }); });
+    next.addEventListener('click', function () { var max = t.scrollWidth - t.clientWidth;
+      if (t.scrollLeft >= max - 2) t.scrollTo({ left: 0, behavior: smooth }); else t.scrollBy({ left: step(), behavior: smooth }); });
     var raf = 0;
     t.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; update(); }); }, { passive: true });
     window.addEventListener('resize', update);
@@ -4607,6 +4609,11 @@ h4.acc-q { margin:0; font:inherit; color:inherit; letter-spacing:inherit; text-t
 (function () {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var NGHI = 4500, NGHI_SAU_TAY = 8000;
+  /* 22/12: WebKit cho nút focus (+ :focus-visible) khi chạm → slider dừng mãi. Chỉ tính focus khi vừa dùng bàn phím. */
+  var banPhim = false;
+  document.addEventListener('keydown', function () { banPhim = true; }, true);
+  document.addEventListener('pointerdown', function () { banPhim = false; }, true);
+  document.addEventListener('touchstart', function () { banPhim = false; }, { capture: true, passive: true });
   Array.prototype.forEach.call(document.querySelectorAll('.qt-nav[data-for]'), function (nav) {
     var t = document.getElementById(nav.getAttribute('data-for'));
     if (!t) return;
@@ -4620,10 +4627,10 @@ h4.acc-q { margin:0; font:inherit; color:inherit; letter-spacing:inherit; text-t
     }
     function tamNghi() { hoanDen = Date.now() + NGHI_SAU_TAY; }
     var coChuot = window.matchMedia('(hover: hover)').matches;   /* 22/12: màn cảm ứng giữ "hover" sau khi chạm → slider dừng mãi */
+    t.addEventListener('mouseenter', function () { if (coChuot) hover = true; });   /* chỉ dừng khi chuột nằm trên thẻ, không tính nút ‹ › */
+    t.addEventListener('mouseleave', function () { hover = false; tamNghi(); });
     [t, nav].forEach(function (el) {
-      el.addEventListener('mouseenter', function () { if (coChuot) hover = true; });
-      el.addEventListener('mouseleave', function () { hover = false; tamNghi(); });
-      el.addEventListener('focusin', function (e) { focus = e.target.matches(':focus-visible'); });   /* chỉ dừng khi focus bằng bàn phím */
+      el.addEventListener('focusin', function () { focus = banPhim; });   /* chỉ dừng khi focus bằng bàn phím */
       el.addEventListener('focusout', function () { focus = false; tamNghi(); });
       el.addEventListener('pointerdown', tamNghi, { passive: true });
     });
