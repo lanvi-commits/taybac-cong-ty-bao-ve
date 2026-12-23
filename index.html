@@ -1625,6 +1625,38 @@ caption.vh { height:0; padding:0; margin:0; border:0; overflow:hidden; clip-path
 }
 @media (max-width:767px) and (prefers-reduced-motion: reduce) { #ly-do .ly-tab::after { transition:none; } }
 @media (max-width:767px) { .acc-btn, .loc-name { font-size:16px; } }
+
+/* ===== QUY TRÌNH DỌC (23/12, giống trang báo giá): thanh tiến trình theo cuộn, bước bật/tắt theo thanh ===== */
+#quy-trinh .qt-tl { position:relative; list-style:none; margin:0; padding:0; }
+#quy-trinh .qt-tl::before, #quy-trinh .qt-tl::after { content:""; position:absolute; left:23px; top:24px; bottom:24px; width:2px; }
+#quy-trinh .qt-tl::before { background:var(--brand-accent-line); }
+#quy-trinh .qt-tl::after { background:var(--brand-accent); transform-origin:top; transform:scaleY(var(--tl-p,1)); }
+#quy-trinh .qt-tl > li { position:relative; margin:0 0 16px; padding-left:68px; }
+#quy-trinh .qt-tl > li:last-child { margin-bottom:0; }
+#quy-trinh .qt-n { position:absolute; left:0; top:16px; display:inline-flex; align-items:center; justify-content:center; width:48px; height:48px; border-radius:50%; background:var(--brand-accent); color:var(--brand-on-accent); font-family:var(--brand-heading); font-size:18px; font-weight:700; line-height:1; box-shadow:0 0 0 6px #fff; }
+#quy-trinh .qt-step { padding:18px 22px; border:1px solid var(--brand-border); border-radius:14px; background:#fff; box-shadow:0 2px 10px rgba(3,34,75,.05); }
+#quy-trinh .qt-step-k { margin:0 0 2px; font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--brand-accent-hover); }
+#quy-trinh .qt-step h3 { margin:0 0 6px; font-size:20px; line-height:1.4; }
+#quy-trinh .qt-step p:last-child { margin:0; font-size:15px; line-height:1.6; }
+@media (max-width:767px) { #quy-trinh .qt-step h3 { font-size:18px; } }
+@media (min-width:900px) {
+  #quy-trinh .qt-tl::before, #quy-trinh .qt-tl::after { left:50%; margin-left:-1px; }
+  #quy-trinh .qt-tl > li { width:50%; padding:0 48px 0 0; margin:0; }
+  #quy-trinh .qt-tl > li:nth-child(even) { margin-left:50%; padding:0 0 0 48px; }
+  #quy-trinh .qt-tl > li + li { margin-top:-44px; }
+  #quy-trinh .qt-n { left:auto; right:-24px; }
+  #quy-trinh .qt-tl > li:nth-child(even) .qt-n { left:-24px; right:auto; }
+  #quy-trinh .qt-tl > li:nth-child(odd) .qt-step { text-align:right; }
+}
+#quy-trinh .qt-tl.is-js .qt-n { background:#fff; color:var(--brand-accent); box-shadow:0 0 0 6px #fff, inset 0 0 0 2px var(--brand-accent-line); transition:background .4s var(--brand-ease), color .4s var(--brand-ease), box-shadow .4s var(--brand-ease); }
+#quy-trinh .qt-tl.is-js > li.is-on .qt-n { background:var(--brand-accent); color:var(--brand-on-accent); box-shadow:0 0 0 6px #fff, 0 0 0 12px var(--brand-accent-soft); }
+#quy-trinh .qt-tl.is-js .qt-step { opacity:0; transform:translateY(18px); transition:opacity .5s var(--brand-ease), transform .5s var(--brand-ease); }
+#quy-trinh .qt-tl.is-js > li.is-on .qt-step, #quy-trinh .qt-tl.is-js > li:focus-within .qt-step { opacity:1; transform:none; }
+@media (prefers-reduced-motion: reduce) {
+  #quy-trinh .qt-tl::after { display:none; }
+  #quy-trinh .qt-tl.is-js .qt-step { opacity:1; transform:none; transition:none; }
+  #quy-trinh .qt-tl.is-js .qt-n { background:var(--brand-accent); color:var(--brand-on-accent); transition:none; }
+}
 </style>
 </head>
 <body>
@@ -1989,16 +2021,15 @@ caption.vh { height:0; padding:0; margin:0; border:0; overflow:hidden; clip-path
         <div class="accent-line" aria-hidden="true"></div>
         <p>Quy trình triển khai bảo vệ tại Hóc Môn bắt đầu bằng buổi khảo sát trực tiếp tại cơ sở, do nhân sự từ trụ sở Xuân Thới Sơn thực hiện. Quy trình gồm 7 bước, từ nhận yêu cầu, lập phương án và báo giá đến ký hợp đồng, triển khai và giám sát chất lượng.</p>
       </div>
-      <ol class="grid-step qt-7" id="qt-track">
-        <li><strong>Bước 1: Nhận yêu cầu về dịch vụ bảo vệ</strong> Chúng tôi tiếp nhận thông tin chi tiết từ khách hàng về nhu cầu thuê dịch vụ bảo vệ tại mục tiêu (nhà máy, tòa nhà, kho xưởng, sự kiện…).</li>
-        <li><strong>Bước 2: Khảo sát mục tiêu</strong> Đội ngũ chuyên gia của chúng tôi sẽ trực tiếp đến khảo sát mục tiêu, đánh giá các yếu tố an ninh, rủi ro tiềm ẩn, từ đó để lên phương án thực thi công tác bảo vệ.</li>
-        <li><strong>Bước 3: Xây dựng phương án bảo vệ và lập bảng báo giá</strong> Công ty sẽ dựa trên kết quả khảo sát, đề xuất phương án bảo vệ tối ưu (bố trí vị trí, số lượng nhân sự, yêu cầu nghiệp vụ) và gửi báo giá dịch vụ bảo vệ cụ thể, chi tiết.</li>
-        <li><strong>Bước 4: Thỏa thuận ký kết hợp đồng</strong> Ngày và Đêm Tây Bắc Sài Gòn thảo luận chi tiết với khách hàng về phương án, điều chỉnh nếu cần và tiến hành ký kết hợp đồng dịch vụ.</li>
-        <li><strong>Bước 5: Tổ chức thực hiện</strong> Công ty lên kế hoạch chi tiết, tuyển chọn và đào tạo nhân sự phù hợp nhất với yêu cầu của mục tiêu, chuẩn bị đầy đủ trang thiết bị cần thiết.</li>
-        <li><strong>Bước 6: Triển khai hợp đồng bảo vệ</strong> Công ty bắt đầu thực hiện dịch vụ bảo vệ tại mục tiêu theo đúng phương án và các cam kết trong hợp đồng.</li>
-        <li><strong>Bước 7: Giám sát &amp; cam kết chất lượng</strong> Ngày và Đêm Tây Bắc Sài Gòn thường xuyên kiểm tra, đánh giá chất lượng dịch vụ và điều chỉnh kịp thời nếu cần, đảm bảo an ninh tuyệt đối cho khách hàng.</li>
+      <ol class="qt-tl">
+        <li><span class="qt-n" aria-hidden="true">1</span><div class="qt-step"><p class="qt-step-k">Bước 1</p><h3>Nhận yêu cầu về dịch vụ bảo vệ</h3><p>Chúng tôi tiếp nhận thông tin chi tiết từ khách hàng về nhu cầu thuê dịch vụ bảo vệ tại mục tiêu (nhà máy, tòa nhà, kho xưởng, sự kiện…).</p></div></li>
+        <li><span class="qt-n" aria-hidden="true">2</span><div class="qt-step"><p class="qt-step-k">Bước 2</p><h3>Khảo sát mục tiêu</h3><p>Đội ngũ chuyên gia của chúng tôi sẽ trực tiếp đến khảo sát mục tiêu, đánh giá các yếu tố an ninh, rủi ro tiềm ẩn, từ đó để lên phương án thực thi công tác bảo vệ.</p></div></li>
+        <li><span class="qt-n" aria-hidden="true">3</span><div class="qt-step"><p class="qt-step-k">Bước 3</p><h3>Xây dựng phương án bảo vệ và lập bảng báo giá</h3><p>Công ty sẽ dựa trên kết quả khảo sát, đề xuất phương án bảo vệ tối ưu (bố trí vị trí, số lượng nhân sự, yêu cầu nghiệp vụ) và gửi báo giá dịch vụ bảo vệ cụ thể, chi tiết.</p></div></li>
+        <li><span class="qt-n" aria-hidden="true">4</span><div class="qt-step"><p class="qt-step-k">Bước 4</p><h3>Thỏa thuận ký kết hợp đồng</h3><p>Ngày và Đêm Tây Bắc Sài Gòn thảo luận chi tiết với khách hàng về phương án, điều chỉnh nếu cần và tiến hành ký kết hợp đồng dịch vụ.</p></div></li>
+        <li><span class="qt-n" aria-hidden="true">5</span><div class="qt-step"><p class="qt-step-k">Bước 5</p><h3>Tổ chức thực hiện</h3><p>Công ty lên kế hoạch chi tiết, tuyển chọn và đào tạo nhân sự phù hợp nhất với yêu cầu của mục tiêu, chuẩn bị đầy đủ trang thiết bị cần thiết.</p></div></li>
+        <li><span class="qt-n" aria-hidden="true">6</span><div class="qt-step"><p class="qt-step-k">Bước 6</p><h3>Triển khai hợp đồng bảo vệ</h3><p>Công ty bắt đầu thực hiện dịch vụ bảo vệ tại mục tiêu theo đúng phương án và các cam kết trong hợp đồng.</p></div></li>
+        <li><span class="qt-n" aria-hidden="true">7</span><div class="qt-step"><p class="qt-step-k">Bước 7</p><h3>Giám sát &amp; cam kết chất lượng</h3><p>Ngày và Đêm Tây Bắc Sài Gòn thường xuyên kiểm tra, đánh giá chất lượng dịch vụ và điều chỉnh kịp thời nếu cần, đảm bảo an ninh tuyệt đối cho khách hàng.</p></div></li>
       </ol>
-      <div class="qt-nav" data-for="qt-track" role="group" aria-label="Chuyển bước quy trình" hidden><button class="qt-btn qt-prev" type="button" aria-label="Bước trước" aria-controls="qt-track"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button class="qt-btn qt-next" type="button" aria-label="Bước sau" aria-controls="qt-track"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><span class="qt-bar" aria-hidden="true"><span class="qt-fill"></span></span></div>
       <div class="sec-outro">
         <p>Nếu nhân viên chưa đáp ứng yêu cầu, Quý khách hàng được đổi người theo <a href="https://baovengayvademtaybacsg.com/chinh-sach-cam-ket-chat-luong-dich-vu/">chính sách cam kết chất lượng dịch vụ</a>.</p>
       </div>
@@ -2745,5 +2776,13 @@ caption.vh { height:0; padding:0; margin:0; border:0; overflow:hidden; clip-path
   b.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: smooth }); });
 })();
 </script>
+<script id="qt-tl-js">(function(){var ol=document.querySelector("#quy-trinh .qt-tl");if(!ol)return;
+if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+var lis=[].slice.call(ol.children),tk=0;ol.classList.add("is-js");
+function run(){tk=0;var head=innerHeight*.6,r=ol.getBoundingClientRect(),top=r.top+24,len=r.height-48;
+var p=len>0?Math.max(0,Math.min(1,(head-top)/len)):0;ol.style.setProperty("--tl-p",p.toFixed(4));
+lis.forEach(function(li){var n=li.firstElementChild.getBoundingClientRect();li.classList.toggle("is-on",n.top+n.height/2<=head);});}
+function q(){if(!tk)tk=requestAnimationFrame(run);}
+addEventListener("scroll",q,{passive:true});addEventListener("resize",q);run();})();</script>
 </body>
 </html>
